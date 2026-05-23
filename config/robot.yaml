@@ -1,0 +1,40 @@
+# ================================
+# ROBOT CONFIGURATION
+# ================================
+
+robot :
+  wheel_radius : 0.05      # in meters
+  wheel_separation : 0.20  # distance between the two wheels in meters
+
+  body :
+    length : 0.3           # in meters
+    width : 0.22           # in meters
+  
+  limits :
+    max_linear_velocity : 1.0  # m/s
+    max_angular_velocity : 2.0 # rad/s
+    max_wheel_angular_velocity : 20.0 # rad/s
+
+# ================================
+# GROUND TRUTH PARAMETERS
+# ================================
+
+# These represent the REAL robot inside the simulator
+
+truth_model:
+  wheel_radius: 0.05
+  wheel_separation: 0.20
+
+# =========================================
+# ESTIMATOR PARAMETERS
+# =========================================
+# These are the parameters assumed by odometry
+
+estimator_model:
+  wheel_radius: 0.05
+  wheel_separation: 0.20
+
+# =========================================
+# ENCODER CONFIGURATION
+# =========================================
+

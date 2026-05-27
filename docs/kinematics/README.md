@@ -2,7 +2,7 @@
 
 **Wheeled Mobile Robot** - One of the most popular locomotion mechanism. As the name says it is a autonomous robot which can move and navigate on ground.
 
-**Differential Wheel Drive** - 2 Independetly controlled wheels which share a common axis.
+**Differential Wheel Drive** - 2 Independently controlled wheels which share a common axis.
 
 **Differential Drive Kinematics** - Analysis of Motion (without considering Forces or efforts) of a Differential Drive Wheeled Robot.
 
@@ -10,30 +10,35 @@
 
 ## Reference Frame - 
 
-Have you ever thought about why do we need a Reference ? Won't it be fine without one ?
-Yeah a Robot can move without a reference, surely it can rotate about itself, and can do lots of stuff. But *something is missing*,
-If our Robot moves from a point A to point B (let's say in a straight line motion) How will we know how much distance it moved ? 
-Towards the end of this we conclude that for a Robot to know its position, orientation and other factors (like Velocity,etc.) it needs to have a Reference. 
-Without a Reference Frame, Robot can move (motion) but it won't be able to have (interpretable motion).
-For stating a reference frame we need to state a Co-ordinate System, and here we are going with Cartesian Co-ordinate System.
-In Cartesian Co-ordinate System, we have 3 mutually perpendicular axes (x,y,z), but as our motion is in plane we can go for only 2 axes (x,y).
-
-When we get to the frames, we define two different reference frames one for the world (that will be fixed) and other for the mobile robot (can translate and orientate around ).
+Have you ever thought about why do we need a Reference ? Won't it be fine without one ?<br>
+Yeah a Robot can move without a reference, surely it can rotate about itself, and can do lots of stuff. But *something is missing* <br>
+If our Robot moves from a point A to point B (let's say in a straight line motion), How will we know how much distance it moved ? <br>
+Towards the end of this we conclude that for a Robot to know its position, orientation and other factors (like Velocity,etc.) it needs to have a Reference. <br>
+Without a reference frame, the robot may still move physically, but its motion cannot be described, measured, or interpreted meaningfully..<br>
+For stating a reference frame we need to state a Co-ordinate System, and here we are going with Cartesian Co-ordinate System. <br>
+In Cartesian Co-ordinate System, we have 3 mutually perpendicular axes (x,y,z), but as our motion is in plane we can go for only 2 axes (x,y).<br>
+When we get to the frames, we define two different reference frames one for the world (that will be fixed) and other for the mobile robot (can translate and change orientation ). <br>
 
 ---
 
-### World Frame - 
+### World Frame $\{W\}$ - 
 The world frame is the fixed global reference frame in which the robot position is observed.
-Covention used :
+Convention used :
 - Positive X-axis is right
 - Positive Y-axis is upward
 - Positive Rotation is counterclockwise
 
 The World Frame does not move with the robot.
 
----
+        +Y_W
+          ^
+          |
+          |
+          O-------> +X_W
 
-### Robot Base Frame - 
+---
+### Robot Base Frame $\{B\}$ - 
+---
 The Robot Frame is attached to the center of the body.
 Convention used :
 - Positive X-axis points forward
@@ -42,25 +47,199 @@ Convention used :
 
 The Robot Frame moves together with the robot.
 
----
+        +y_B
+          ^
+          |
+          |
+          O-------> +x_B
 
-## Pose Representation - 
+---
+## Robot Pose Representation - 
 The Robot pose is represented as :
 $$
 X = 
 \begin{bmatrix}
-x_w	    \\
-y_w       \\
-\phi
+x_W	    \\
+y_W     \\
+\psi
 \end{bmatrix}
 $$
 
-- $x_B$ - Position of Robot wrt the World Frame X-axis
-- $y_B$ - Position of Robot wrt the World Frame Y-axis
-- $\phi$ - Heading angle 
+- $x_W$ - Robot position measured along the world-frame X-axis
+- $y_W$ - Robot position measured along the world-frame Y-axis
+- $\psi$ - Heading angle of the Robot Frame with respect to the world frame
+
+The heading angle $\psi$ is measured counterclockwise from the world-frame $X_W$ axis to the robot-frame $x_B$ axis.
+
+- Positive heading rotation is defined as counterclockwise.
+- Heading angles are represented in radians.
+- The robot heading angle $\psi$ is wrapped to the interval ${(-\pi,\pi]}$ to maintain a bounded and numerically stable orientation representation.
 
 
+The robot state in planar motion therefore has three degrees of freedom (DOF):
+- translation along X
+- translation along Y
+- rotation about Z
 
+---
+## Velocity Representation in Different Frames 
+The Robot motion can be described from two different perspectives: 
+- The motion of Robot with respect to the World Frame 
+- The motion of Robot with respect to the Robot Body Frame 
+
+In the world frame, the robot position changes as:
+$$
+\begin{bmatrix}
+\dot{x_W}	    \\
+\dot{y_W}     \\
+\dot{\psi}
+\end{bmatrix}
+$$
+These quantities describe how the robot pose changes with respect to the fixed world reference frame.<br>
+However, the robot itself experiences motion in its own body frame in terms of: <br>
+$$
+\begin{bmatrix}
+u	    \\
+v     \\
+r
+\end{bmatrix}
+$$
+
+where : <br>
+$u$ -> Linear velocity along $x_B$ <br>
+$y$ -> Lateral velocity along $y_B$ <br>
+$r$ -> Angular Velocity about robot body $z$ axis
+
+For differential Drive Robot: 
+$v=0$, becuase conventional wheels have infinite lateral resistance (no slip allowed) under ideal conditions.
+
+---
+## Velocity Transformation Matrix 
+
+The Robot Velocities expressed (transformed) in terms of world frame to describe the global motion. 
+
+The Transformation matrix generally represented as:
+ 
+$$
+\begin{bmatrix}
+\dot{x} \\[6pt]
+\dot{y} \\[6pt]
+\dot{\psi}
+\end{bmatrix}
+=
+\begin{bmatrix}
+\cos\psi & -\sin\psi & 0 \\[6pt]
+\sin\psi & \cos\psi & 0 \\[6pt]
+0 & 0 & 1
+\end{bmatrix}
+\begin{bmatrix}
+u \\[6pt]
+v \\[6pt]
+r
+\end{bmatrix}
+$$
+This Matrix maps the Robot Frame Motion to Global (World Frame) Motion.
+
+In General Kinematics represented as, 
+$$ 
+\dot{\eta} = J(\psi) \zeta
+$$
+
+where: 
+$$
+\dot{\eta} 
+=
+\begin{bmatrix}
+\dot{x} \\[6pt]
+\dot{y} \\[6pt]
+\dot{\psi}
+\end{bmatrix}
+\hspace{2mm}
+and 
+\hspace{3mm}
+\zeta 
+= 
+\begin{bmatrix}
+u \\[6pt]
+v \\[6pt]
+r
+\end{bmatrix}
+$$
+
+---
+## Differential Drive Robot
+
+A Differential Drive Robot uses two independently driven Conventional Wheels which share a common axis. 
+
+The Robot motion is completely defined by :
+- Left Wheel Angular Velocity 
+- Right Wheel Angular Velocity
+
+The main robot parameters are:
+| Symbol | Meaning |
+| --- | --- |
+| $a$ | Wheel Radius |
+| $2d$ | Wheel Seperation |
+| $\omega_1$ | Angular Velocity of Left Wheel |
+| $\omega_2$ | Angular Velocity of Right Wheel |
+
+---
+
+## Inverse Differential Kinematics 
+
+Robot has to move this way --> Wheels will move that way 
+
+Equations of Angular Velocities obtained for a Differential Drive Robot :
+For the Left Wheel, we get, 
+
+$$
+\omega_1 = 
+\frac{1}{a} 
+(u -rd)
+$$
+
+For the Right Wheel, we get,
+
+$$
+\omega_2 = 
+\frac{1}{a} 
+(u +rd)
+$$
+
+Representing these Angular Velocity Equations into a Matrix Form
+
+$$
+\begin{bmatrix}
+\omega_1 \\[6pt]
+\omega_2
+\end{bmatrix}
+=
+\begin{bmatrix}
+\frac{1}{a} & -\frac{d}{a} \\[6pt]
+\frac{1}{a} & \frac{d}{a}
+\end{bmatrix}
+\begin{bmatrix}
+u \\[6pt]
+r
+\end{bmatrix}
+$$
+
+This form is useful for :
+- teleoperation
+- trajectory tracking
+- motion control
+---
+## Forward Differential Kinematics 
+
+Wheels move this way --> Robot will move that way 
+
+Equations for the Linear Velocity $u$ and Angular Velocity $r$ are obtained as:
+$$
+u = \frac{a}{2}(\omega_1+\omega_2)
+$$
+
+$$
+r = \frac{a}{2d}(-\omega_1+\omega_2)
 
 
 

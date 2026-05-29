@@ -216,32 +216,25 @@ $$
 \end{aligned}
 $$
 
-Velocities obtained along the $x_B$ and $y_B$ axes <br>
+Velocities obtained along the $x_B$ and $y_B$ axes
 
-Along $x_B$ :
-$$
-\begin{aligned}
-\dot{x}_{Ci}
-\cos\theta_{Bi}
-- 
-\dot{y}_{Ci} 
-\sin\theta_{Bi}
-\end{aligned}
-$$
-<br>
+Along $x_B$:
 
-Along $y_B$ 
 $$
-\begin{aligned}
-\dot{x}_{Ci} 
-\sin\theta_{Bi} 
-+ 
-\dot{y}_{Ci} 
-\cos\theta_{Bi}
-\end{aligned}
+\dot{x}_{Ci}\cos(\theta_{Bi})
+-
+\dot{y}_{Ci}\sin(\theta_{Bi})
 $$
 
-Representing the velocity vectors in form of transformation matrix for Velocity vectors with respect to the Body.
+Along $y_B$:
+
+$$
+\dot{x}_{Ci}\sin(\theta_{Bi})
++
+\dot{y}_{Ci}\cos(\theta_{Bi})
+$$
+
+Representing the velocity vectors in the form of a transformation matrix with respect to the body frame:
 
 $$
 \begin{aligned}
@@ -294,7 +287,7 @@ Velocity equation along $x_B$ axis :
 
 $$
 \begin{aligned}
-u - r d_{yi}
+u - rd_{yi}
 &=
 \dot{x}_{Ci}\cos(\theta_{Bi})
 -
@@ -631,6 +624,7 @@ $$
 
 ## 4. Discrete Time-Pose Propogation
 So What we derived earlier, is completely based on continous time-pose propogation :
+
 $$
 \begin{aligned}
 \begin{bmatrix}
@@ -818,6 +812,7 @@ u_k\cos\psi_k
 $$
 
 Rearranging, we get: 
+
 $$
 x_{k+1}= 
 x_{k}+
@@ -825,6 +820,7 @@ u_k\cos\psi_k\Delta t
 $$
 
 Similarly :
+
 $$
 y_{k+1}= 
 y_{k}+
@@ -922,11 +918,12 @@ $$
 $$
 
 then : 
+
 $$
 u \neq 0
-\hspace{1cm}
+\qquad
 and
-\hspace{1cm}
+\qquad
 r \neq 0
 $$
 
@@ -951,11 +948,12 @@ $$
 $$
 
 then : 
+
 $$
 u\neq 0
-\hspace{1cm}
+\qquad
 and
-\hspace{1cm}
+\qquad
 r\neq 0
 $$
 

@@ -1,6 +1,6 @@
 # Differential Drive Kinematics 
 
-**Wheeled Mobile Robot** - One of the most popular locomotion mechanism. As the name says it is a autonomous robot which can move and navigate on ground.
+**Wheeled Mobile Robot** - One of the most popular locomotion mechanisms. As the name says it is an autonomous robot which can move and navigate on ground.
 
 **Differential Wheel Drive** - 2 Independently controlled wheels which share a common axis.
 
@@ -107,11 +107,11 @@ $$
 
 where : <br>
 $u$ -> Linear velocity along $x_B$ <br>
-$y$ -> Lateral velocity along $y_B$ <br>
+$v$ -> Lateral velocity along $y_B$ <br>
 $r$ -> Angular Velocity about robot body $z$ axis
 
 For differential Drive Robot: 
-$v=0$, becuase conventional wheels have infinite lateral resistance (no slip allowed) under ideal conditions.
+$v=0$, because conventional wheels have infinite lateral resistance (no slip allowed) under ideal conditions.
 
 ---
 ## Velocity Transformation Matrix 
@@ -179,7 +179,7 @@ The main robot parameters are:
 | Symbol | Meaning |
 | --- | --- |
 | $a$ | Wheel Radius |
-| $2d$ | Wheel Seperation |
+| $2d$ | Wheel Separation |
 | $\omega_1$ | Angular Velocity of Left Wheel |
 | $\omega_2$ | Angular Velocity of Right Wheel |
 
@@ -240,12 +240,129 @@ $$
 
 $$
 r = \frac{a}{2d}(-\omega_1+\omega_2)
+$$
+
+## Discrete Time-Pose Propagation 
+
+Continuous-time kinematic equations describe instantaneous robot motion.
+However, a real simulator updates robot state at finite time intervals
+$\Delta t$.
+
+Therefore, the continuous model must be converted into a discrete-time
+state update law suitable for numerical simulation. 
+
+### Continous Time Equations 
+
+$$
+\begin{bmatrix}
+\dot{x} \\[6pt]
+\dot{y} \\[6pt]
+\dot{\psi}
+\end{bmatrix}
+=
+\begin{bmatrix}
+u\cos\psi  \\[6pt]
+u\sin\psi  \\[6pt]
+r
+\end{bmatrix}
+$$
+
+These equations define the instantaneous robot motion in the world frame.
+
+### Euler Forward Discretization 
+
+Using Euler Forward discretization,
+
+$$
+x_{k+1} = x_k + \dot{x}_k \Delta t
+$$
+
+the continuous-time model becomes:
+
+$$
+x_{k+1}
+= 
+x_{k} 
++
+u_k\cos\psi_k\Delta t
+$$
+
+$$
+y_{k+1}
+= 
+y_{k} 
++
+u_k\sin\psi_k\Delta t
+$$
+
+$$
+\psi_{k+1}
+= 
+\psi_{k} 
++
+r_k\Delta t
+$$
+
+**Key Assumption :**
+
+Over sufficiently small timestep $\Delta t$ , linear and angular velocities remain approximately constant.
+
+Substituting the Discrete time-pose propagation equations in Wheeled Forward Differential Kinematics Equations , we get 
+
+<a id="dtpp"></a>
+
+$$
+u_k = \frac{a}{2}(\omega_{1,k}+\omega_{2,k})
+$$
+
+$$
+r_k = \frac{a}{2d}(-\omega_{1,k}+\omega_{2,k})
+$$
+
+Final Discrete Time-pose Propagation equations become :
+
+$$
+x_{k+1}
+= 
+x_{k} 
++
+\frac{a}{2}(\omega_{1,k}+\omega_{2,k})
+\cos\psi_k\Delta t
+$$
+
+$$
+y_{k+1}
+= 
+y_{k} 
++
+\frac{a}{2}(\omega_{1,k}+\omega_{2,k})
+\sin\psi_k\Delta t
+$$
+
+$$
+\psi_{k+1}
+= 
+\psi_{k} 
++
+\frac{a}{2d}(-\omega_{1,k}+\omega_{2,k})
+\Delta t
+$$
+
+## 5. Assumptions and Limitations 
+
+### Assumptions
+
+- Wheel velocities remain approximately constant during a timestep.
+- The timestep $\Delta t$ is sufficiently small.
+- No lateral slip is assumed.
+
+### Numerical Limitation
+
+Euler Forward integration is a first-order approximation.
+Larger timesteps increase numerical integration error.
 
 
-
-
-
-
+## 6. Equation to Code Traceability 
 
 
 

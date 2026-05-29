@@ -225,7 +225,7 @@ $$
 ---
 ### 2.3 Including Robot Angular Velocity
 ---
-![Effect of Robot Angular Velocity on Wheel Velocities](image-1.png)
+![Effect of Robot Angular Velocity on Wheel Velocities](<Effect of Robot Angular Velocity on Wheel Velocities.png>)
 
 <p align="center">
 <b>Figure 2.2:</b> Effect of Robot Angular Velocity on Wheel Velocities
@@ -530,6 +530,7 @@ r
 \omega_2 
 \end{bmatrix}
 $$ 
+<a id="wfdk"></a>
 
 From the above the Velocity Transformation Matrix,  we get 
 
@@ -539,10 +540,352 @@ $$
 
 $$
 r = \frac{a}{2d}(-\omega_1+\omega_2)
+$$
+
+[Jump back to Discrete Time-pose Propogation eqautions](#dtpp)
+
+## 4. Discrete Time-Pose Propogation
+So What we derived earlier, is completely based on continous time-pose propogation :
+$$
+\begin{bmatrix}
+\dot{x} \\[6pt]
+\dot{y} \\[6pt]
+\dot{\psi}
+\end{bmatrix}
+=
+\begin{bmatrix}
+u\cos\psi - v\sin\psi \\[6pt]
+u\sin\psi + v\cos\psi \\[6pt]
+r
+\end{bmatrix}
+$$
+
+$$
+\begin{bmatrix}
+\dot{x} \\[6pt]
+\dot{y} \\[6pt]
+\dot{\psi}
+\end{bmatrix}
+=
+\begin{bmatrix}
+\cos\psi & -\sin\psi & 0 \\[6pt]
+\sin\psi & \cos\psi & 0 \\[6pt]
+0 & 0 & 1
+\end{bmatrix}
+\begin{bmatrix}
+u \\[6pt]
+v \\[6pt]
+r
+\end{bmatrix}
+$$
+
+As for Differential Drive Robot, $v=0$
+
+The continous time-pose equations become, 
+$$
+\begin{bmatrix}
+\dot{x} \\[6pt]
+\dot{y} \\[6pt]
+\dot{\psi}
+\end{bmatrix}
+=
+\begin{bmatrix}
+u\cos\psi  \\[6pt]
+u\sin\psi  \\[6pt]
+r
+\end{bmatrix}
+$$
+
+### 4.1 Why do we need Discrete Time-Pose Propogation 
+
+Continous time pose equations mean --> instataneous updates -->  $dt \rightarrow 0$ --> at infinitely small intervals
+
+What they are expressing is that ok at this point of time, exactly at that point of time 
+
+Let's say,
+$$
+t= 10 sec
+\hspace{1cm} 
+\dot{x} = 2 m/s
+$$
+
+From this what do you understand, we try to understand that exactly at that point of time, the linear velocity of mobile robot was $2 m/s$ or we can say that the position of mobile robot along the global x axis $x_W$ was changing at the rate of $2m/s$. 
+
+It only tells us about the instantaneous speed of the mobile robot. It does not tell us about the position or distance travelled by it.
+
+To get the actual position, we need to accumulate position over time, 
+
+$$ 
+\dot{x} = u\cos\psi
+$$
+
+means :
+
+$$
+x(t) = \int u(t)\cos(\psi(t))\,dt
+$$
+
+$$ 
+\psi(t) = \int r\,dt
+$$
+
+What integration means add tiny motion continously, 
+
+Let's say every instant robot moves $0.0001 m$ , then
+
+`$0.0001 + 0.0001 + 0.0001 + ....$`
+
+accumulates complete motion. That infinite accumulation is what the integration represents here.
+
+Analytically this integration seems possible but, it becomes too complicated as soon as we start working on it so we tried to find another way to make sure we can find replicate the final results. 
+
+In the above two equation where integration is represented for $x(t)$ and $\psi(t)$, we can see that a lot of complications are present because
+
+$x$ changes over time <br>
+$u$ changes over time <br>
+$\psi$ changes over time <br>
+
+Concluding that a lot of variables get interconnected and tangled in some sorts of complicated integration mess. And we also have got few more variables like controls,sensors,noise, which again makes this more ugly. 
+
+Here come the alternative to what we were trying to achieve above but in much more simple manner, 
+
+rather than solving $x(t)$ for all the time analytically, 
+
+We will assume, over a very small timestep $\Delta(t)$, we consider that there is no or very small change in motion.
+
+$$
+u(t) = u_k
+$$
+
+$$ 
+r(t) = r_k
+$$
+
+during a very small time-frame (time-step), This above approximation is valid. 
 
 
+The continous time-pose propogation does is it calculates everything at infinitesmally small time-step, which **computationally is impossible**.
+
+That is the main reason we go for Discrete time-pose propogation that is becuase it is computationally possible, obviously smaller the timestep bettter the apprximation. **But it is not infinetesmally small**
+
+### 4.2 Derivation of Discrete time-pose Propogation Law
+
+**Euler Forward Discretization**
+
+Suppose you have a differential equation:
+
+$$
+\dot{x}(t) = f(x,t)
+$$
+
+The dot notation means derivative:
+
+$$
+\dot{x}(t) = \frac{dx}{dt}
+$$
+
+Euler method approximates:
+
+$$
+\frac{dx}{dt}
+\approx
+\frac{x_{k+1} - x_k}{\Delta t}
+$$
+
+This is called a **forward finite difference approximation**.
+
+Then rearranging, we get :
+
+$$
+x_{k+1}
+=
+x_k + \dot{x}_k \Delta t
+$$
+
+In continous time equation, 
+$$
+\dot{x} = u\cos\psi
+$$
+
+Using Euler Forward Discretization, 
+$$
+\dot{x} 
+\approx
+\frac{x_{k+1} -x_k}{\Delta t}
+$$
+
+Substituting, we get :
+
+$$ 
+\frac{x_{k+1} -x_k}{\Delta t}
+=
+u_k\cos\psi_k
+$$
+
+Rearranging, we get: 
+$$
+x_{k+1}
+= 
+x_{k} 
++
+u_k\cos\psi_k\Delta t
+$$
+
+Similarly :
+$$
+y_{k+1}
+= 
+y_{k} 
++
+u_k\sin\psi_k\Delta t
+$$
+
+$$
+\psi_{k+1}
+= 
+\psi_{k} 
++
+r_k\Delta t
+$$
+
+**Key Assumption :**
+
+Over sufficiently small timestep $\Delta t$ , linear and angular velocities remain approximately constant.
+
+Substituting the Discrete time-pose propogation equations in our [Wheeled Forward Differential Kinematics](#wfdk) Equations , we get 
+
+<a id="dtpp"></a>
+
+$$
+u_k = \frac{a}{2}(\omega_{1,k}+\omega_{2,k})
+$$
+
+$$
+r_k = \frac{a}{2d}(-\omega_{1,k}+\omega_{2,k})
+$$
+
+Final Discrete Time-pose Propogation equations become :
+
+$$
+x_{k+1}
+= 
+x_{k} 
++
+\frac{a}{2}(\omega_{1,k}+\omega_{2,k})
+\cos\psi_k\Delta t
+$$
+
+$$
+y_{k+1}
+= 
+y_{k} 
++
+\frac{a}{2}(\omega_{1,k}+\omega_{2,k})
+\sin\psi_k\Delta t
+$$
+
+$$
+\psi_{k+1}
+= 
+\psi_{k} 
++
+\frac{a}{2d}(-\omega_{1,k}+\omega_{2,k})
+\Delta t
+$$
+
+## 5. Motion Interpretation 
+By Assumming the following cases in the [Wheeled Forward Differential Kinematics](#wfdk) Equations, 
+
+$$
+u = \frac{a}{2}(\omega_1+\omega_2)
+$$
+
+$$
+r = \frac{a}{2d}(-\omega_1+\omega_2)
+$$
 
 
+### 5.1 Straight Line Motion
+
+$$
+ \omega_1 = \omega_2 
+$$
+
+then : 
+
+$$ 
+r = 0 
+$$
+
+Which means there was no change in initial orientation, and so only $x_W$ and $y_W$ were the parameters which were changing. 
+
+### 5.2 Rotational Motion about itself
+
+$$
+\omega_1 = - \omega_2 
+$$
+
+then : 
+$$
+ u = 0 
+$$
+
+Which means that there is no linear velocity, while only the orientation of the mobile robot is changing, concluding $x_W$ and $y_W$ are not changing for the mobile robot frame, while only $\psi_W$ is changing. 
+
+### 5.3 Circular Arc Motion 
+
+$$
+\omega_1 \neq  \omega_2 
+$$
+
+then : 
+$$
+u \neq 0
+\hspace{1cm}
+and
+\hspace{1cm}
+r \neq 0
+$$
+
+While for Circular Arc Motion (with Constant Radius) :
+
+$$
+u = constant
+$$
+
+$$
+r = constant
+$$
+
+Which means that for getting a constant radius Circular Arc Motion,  Angular Velocities of both Wheels must be not equal to zero, resulting in both Linear Velocity about $x$ axis $u$ and Angular Velocity about $z$ axis of the robot are not equal to zero. 
+
+For producing a constant radius Circular Arc Motion, Linear Velocity $u$ and Angular Velocity $r$ of the robot must be constant. 
+
+### 5.4 Elliptical or Arbitrary Curved Motion 
+
+$$
+\omega_1 \neq  \omega_2 
+$$
+
+then : 
+$$
+u \neq 0
+\hspace{1cm}
+and
+\hspace{1cm}
+r \neq 0
+$$
+
+For Elliptical or Arbitrary Curved Motion :
+$$
+u \neq constant 
+$$
+
+$$
+r \neq constant
+$$
+
+The key difference for this arbitrary curved motion is that the linear velocity $u$ and Angular Velocity $r$ of the Robot are constantly changing with respect to time, resulting in the following motion.
 
 
 

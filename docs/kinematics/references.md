@@ -9,6 +9,7 @@ of wheeled mobile robot kinematics and differential drive systems.
 # 1. Textbooks
 
 ## Introduction to Autonomous Mobile Robots
+Authors : 
 - Roland Siegwart
 - Illah Nourbakhsh
 - Davide Scaramuzza
@@ -29,7 +30,7 @@ Used for :
 
 - Prof. Santhakumar Mohan
 
-For this kinematics section I went through from Lecture 1 to Lecture 10 <br>
+For the kinematics section, lectures 1 through 10 were referred to. <br>
 Used for :
 
 - Introduction to mobile robots and mobile manipulators.
@@ -40,6 +41,16 @@ Used for :
 - generalized wheel model
 - different wheel configurations
 - holonomic and non-holonomic robots
+
+## Aleksandar Haber PhD Youtube Channel
+
+[YouTube Tutorial on Forward Kinematics](https://www.youtube.com/watch?v=fx6bxPJ6BEs)
+
+[Differential Drive Derivation](https://www.youtube.com/watch?v=YxuJFQZh94Q&t=191s)
+
+[Position Control Tutorial](https://www.youtube.com/watch?v=14xipN7Gx-I&t=1s)
+
+[Aleksandar Haber Website](https://aleksandarhaber.com/?s=Differential+Drive+)
 
 ---
 

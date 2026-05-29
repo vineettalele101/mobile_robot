@@ -187,7 +187,37 @@ $$
 
 ---
 
-# 12. Assumptions Used in Derivations
+# Discrete-Time Pose Propagation 
+
+| Symbol         | Meaning                                               |
+| -------------- | ----------------------------------------------------- |
+| $t$            | Continuous time variable                              |
+| $t_k$          | Current discrete timestep                             |
+| $t_{k+1}$      | Next discrete timestep                                |
+| $\Delta t$     | Sampling interval / timestep duration                 |
+| $x_k$          | Robot position along global x-axis at timestep $k$    |
+| $y_k$          | Robot position along global y-axis at timestep $k$    |
+| $\psi_k$       | Robot heading/orientation at timestep $k$             |
+| $x_{k+1}$      | Updated x-position after propagation                  |
+| $y_{k+1}$      | Updated y-position after propagation                  |
+| $\psi_{k+1}$   | Updated heading after propagation                     |
+| $\dot{x}$      | Instantaneous rate of change of x-position            |
+| $\dot{y}$      | Instantaneous rate of change of y-position            |
+| $\dot{\psi}$   | Instantaneous angular velocity of robot heading       |
+| $u$            | Linear velocity in robot body frame                   |
+| $v$            | Lateral velocity in robot body frame                  |
+| $r$            | Angular velocity (yaw rate)                           |
+| $u_k$          | Linear velocity during timestep $k$                   |
+| $r_k$          | Angular velocity during timestep $k$                  |
+| $\omega_{1,k}$ | Left wheel angular velocity at timestep $k$           |
+| $\omega_{2,k}$ | Right wheel angular velocity at timestep $k$          |
+| $a$            | Wheel radius                                          |
+| $d$            | Half wheel separation distance                        |
+| $\cos\psi_k$   | Projection of robot forward motion onto global x-axis |
+| $\sin\psi_k$   | Projection of robot forward motion onto global y-axis |
+
+
+# 13. Assumptions Used in Derivations
 
 ## General Wheel Model
 
@@ -204,6 +234,20 @@ v = 0
 $$
 
 - Left and right wheels are symmetrically placed about the robot center.
+
+## Discrete-Time Assumption
+
+During a sufficiently small timestep $\Delta t$:
+
+$$
+u(t) \approx u_k
+$$
+
+$$
+r(t) \approx r_k
+$$
+
+This assumes that linear and angular velocities remain approximately constant during one timestep.
 
 ---
 

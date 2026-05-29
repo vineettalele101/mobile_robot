@@ -102,9 +102,9 @@ docs/
   - `git push -u origin main` *Setting upstream so later on just go with `git push`
 8. #### Creating the Github repository structure 
   - To create the directories within the Folder (*similarly for others*)
-  -`mkdir -p config` 
-  -`mkdir -p docs/kinematics` 
-  -`touch docs/kinematics/README.md` 
+  - `mkdir -p config` 
+  - `mkdir -p docs/kinematics` 
+  - `touch docs/kinematics/README.md` 
 9. #### Once the Github repository structure is finished we can proceed
 
 ## High-Level System Architecture

@@ -20,8 +20,8 @@ In Cartesian Co-ordinate System, we have 3 mutually perpendicular axes (x,y,z), 
 When we get to the frames, we define two different reference frames one for the world (that will be fixed) and other for the mobile robot (can translate and change orientation ). <br>
 
 ---
-
-### World Frame $\{W\}$ - 
+### World Frame \{$W$\}  - 
+---
 The world frame is the fixed global reference frame in which the robot position is observed.
 Convention used :
 - Positive X-axis is right
@@ -37,8 +37,9 @@ The World Frame does not move with the robot.
           O-------> +X_W
 
 ---
-### Robot Base Frame $\{B\}$ - 
+### Robot Base Frame \{$B$\} - 
 ---
+
 The Robot Frame is attached to the center of the body.
 Convention used :
 - Positive X-axis points forward
@@ -55,7 +56,9 @@ The Robot Frame moves together with the robot.
 
 ---
 ## Robot Pose Representation - 
+
 The Robot pose is represented as :
+
 $$
 X = 
 \begin{bmatrix}
@@ -88,19 +91,23 @@ The Robot motion can be described from two different perspectives:
 - The motion of Robot with respect to the Robot Body Frame 
 
 In the world frame, the robot position changes as:
+
 $$
 \begin{bmatrix}
-\dot{x_W}	    \\
-\dot{y_W}     \\
+\dot{x}_W \\
+\dot{y}_W \\
 \dot{\psi}
 \end{bmatrix}
 $$
+
 These quantities describe how the robot pose changes with respect to the fixed world reference frame.<br>
+
 However, the robot itself experiences motion in its own body frame in terms of: <br>
+
 $$
 \begin{bmatrix}
-u	    \\
-v     \\
+u	\\
+v \\
 r
 \end{bmatrix}
 $$
@@ -122,51 +129,53 @@ The Transformation matrix generally represented as:
  
 $$
 \begin{bmatrix}
-\dot{x} \\[6pt]
-\dot{y} \\[6pt]
+\dot{x} \\
+\dot{y} \\
 \dot{\psi}
 \end{bmatrix}
 =
 \begin{bmatrix}
-\cos\psi & -\sin\psi & 0 \\[6pt]
-\sin\psi & \cos\psi & 0 \\[6pt]
+\cos\psi & -\sin\psi & 0 \\
+\sin\psi & \cos\psi & 0 \\
 0 & 0 & 1
 \end{bmatrix}
 \begin{bmatrix}
-u \\[6pt]
-v \\[6pt]
+u \\
+v \\
 r
 \end{bmatrix}
 $$
+
 This Matrix maps the Robot Frame Motion to Global (World Frame) Motion.
 
 In General Kinematics represented as, 
+
 $$ 
-\dot{\eta} = J(\psi) \zeta
+\dot{\eta} = J(\psi)\zeta
 $$
 
 where: 
+
 $$
-\dot{\eta} 
-=
+\dot{\eta} =
 \begin{bmatrix}
-\dot{x} \\[6pt]
-\dot{y} \\[6pt]
+\dot{x} \\
+\dot{y} \\
 \dot{\psi}
 \end{bmatrix}
 \hspace{2mm}
 and 
 \hspace{3mm}
-\zeta 
-= 
+\zeta = 
 \begin{bmatrix}
-u \\[6pt]
-v \\[6pt]
+u \\
+v \\
 r
 \end{bmatrix}
 $$
 
 ---
+
 ## Differential Drive Robot
 
 A Differential Drive Robot uses two independently driven Conventional Wheels which share a common axis. 
@@ -210,16 +219,15 @@ Representing these Angular Velocity Equations into a Matrix Form
 
 $$
 \begin{bmatrix}
-\omega_1 \\[6pt]
+\omega_1 \\
 \omega_2
-\end{bmatrix}
-=
+\end{bmatrix} =
 \begin{bmatrix}
-\frac{1}{a} & -\frac{d}{a} \\[6pt]
+\frac{1}{a} & -\frac{d}{a} \\
 \frac{1}{a} & \frac{d}{a}
 \end{bmatrix}
 \begin{bmatrix}
-u \\[6pt]
+u \\
 r
 \end{bmatrix}
 $$
@@ -233,7 +241,8 @@ This form is useful for :
 
 Wheels move this way --> Robot will move that way 
 
-Equations for the Linear Velocity $u$ and Angular Velocity $r$ are obtained as:
+Equations for the Linear Velocity $u$ and Angular Velocity $r$ are obtained as: <br>
+
 $$
 u = \frac{a}{2}(\omega_1+\omega_2)
 $$
@@ -255,14 +264,13 @@ state update law suitable for numerical simulation.
 
 $$
 \begin{bmatrix}
-\dot{x} \\[6pt]
-\dot{y} \\[6pt]
+\dot{x} \\
+\dot{y} \\
 \dot{\psi}
-\end{bmatrix}
-=
+\end{bmatrix} =
 \begin{bmatrix}
-u\cos\psi  \\[6pt]
-u\sin\psi  \\[6pt]
+u\cos\psi  \\
+u\sin\psi  \\
 r
 \end{bmatrix}
 $$
@@ -280,26 +288,20 @@ $$
 the continuous-time model becomes:
 
 $$
-x_{k+1}
-= 
-x_{k} 
-+
+x_{k+1}= 
+x_{k}+
 u_k\cos\psi_k\Delta t
 $$
 
 $$
-y_{k+1}
-= 
-y_{k} 
-+
+y_{k+1}= 
+y_{k}+
 u_k\sin\psi_k\Delta t
 $$
 
 $$
-\psi_{k+1}
-= 
-\psi_{k} 
-+
+\psi_{k+1}= 
+\psi_{k}+
 r_k\Delta t
 $$
 
@@ -322,28 +324,22 @@ $$
 Final Discrete Time-pose Propagation equations become :
 
 $$
-x_{k+1}
-= 
-x_{k} 
-+
+x_{k+1}= 
+x_{k}+
 \frac{a}{2}(\omega_{1,k}+\omega_{2,k})
 \cos\psi_k\Delta t
 $$
 
 $$
-y_{k+1}
-= 
-y_{k} 
-+
+y_{k+1}= 
+y_{k}+
 \frac{a}{2}(\omega_{1,k}+\omega_{2,k})
 \sin\psi_k\Delta t
 $$
 
 $$
-\psi_{k+1}
-= 
-\psi_{k} 
-+
+\psi_{k+1}= 
+\psi_{k}+
 \frac{a}{2d}(-\omega_{1,k}+\omega_{2,k})
 \Delta t
 $$

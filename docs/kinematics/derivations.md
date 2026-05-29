@@ -11,7 +11,8 @@
 ## 1. Velocity Transformation Matrix 
 ### 1.1 General Mobile Robot Kinematics
 ---
-![General Mobile Robot Velocity Transformation](<General Mobile Robot Velocity Transformation.png>)
+
+![General Mobile Robot Velocity Transformation](images/General%20Mobile%20Robot%20Velocity%20Transformation.png)
 
 <p align="center">
 <b>Figure 1.1:</b> General Mobile Robot Velocity Transformation
@@ -19,69 +20,79 @@
 
 $$
 \begin{bmatrix}
-\dot{x} \\[6pt]
-\dot{y} \\[6pt]
+\dot{x} \\
+\dot{y} \\
 \dot{\psi}
 \end{bmatrix}
 =
 \begin{bmatrix}
-u\cos\psi - v\sin\psi \\[6pt]
-u\sin\psi + v\cos\psi \\[6pt]
+u\cos\psi - v\sin\psi \\
+u\sin\psi + v\cos\psi \\
 r
 \end{bmatrix}
 $$
 
 Representing above matrix in more simplified way, 
+
 $$
 \begin{bmatrix}
-\dot{x} \\[6pt]
-\dot{y} \\[6pt]
+\dot{x} \\
+\dot{y} \\
 \dot{\psi}
 \end{bmatrix}
 =
 \begin{bmatrix}
-\cos\psi & -\sin\psi & 0 \\[6pt]
-\sin\psi & \cos\psi & 0 \\[6pt]
+\cos\psi & -\sin\psi & 0 \\
+\sin\psi & \cos\psi & 0 \\
 0 & 0 & 1
 \end{bmatrix}
 \begin{bmatrix}
-u \\[6pt]
-v \\[6pt]
+u \\
+v \\
 r
 \end{bmatrix}
 $$
 
 This Matrix is represented in more simplified way, 
+
 $$ 
 \dot{\eta} = J(\psi) \zeta
 $$
+
 ---
 ### 1.2 Forward Differential Kinematics
 ---
+
 Input (Velocity Commands)  ---> Output (Derivatives of Co-ordinates) <br>
 It maps body-frame velocity commands into robot motion in the world frame and is used for motion propagation and analysis.
 
 $$
 \dot{\eta} = J(\psi) \zeta
 $$
+
 ---
 ### 1.3 Inverse Differential Kinematics
 ---
+
 Input (Derivatives of Co-ordinates or otherwise Position Trajectory) ---> Output (Velocity Commands) <br>
 It maps desired robot motion into required wheel or body velocity commands and is primarily used for control.
 
 $$
-\zeta = J^{-1}(\psi) \dot{\eta}
+\zeta = J^{-1}(\psi)\dot{\eta}
 $$
+
 ---
 ### 1.4 Wheeled Mobile Robot Kinematics
 ---
+
 The above general matrix is represented in a little different way for wheeled robots. 
 
 **Forward Differential Kinematics** -
 
 Wheels move this way --> Robot will move that way
+
 <a id="fdk"></a>
+
 $$
 \zeta = W\omega
 $$
@@ -89,7 +100,9 @@ $$
 **Inverse Differential Kinematics**
 
 Robot has to move this way --> Wheels will move that way
+
 <a id="idk"></a>
+
 $$
 \omega = W^{-1}\zeta   
 $$
@@ -119,52 +132,63 @@ Parameters used in following Derivation :
 ---
 ### 2.1 Wheel Velocity Constraint
 ---
-![Wheel Velocity Constraint Geometry](<Wheel Velocity Constraint Geometry.png>)<br>
+
+![Wheel Velocity Constraint Geometry](images/Wheel%20Velocity%20Constraint%20Geometry.png)<br>
 
 <p align="center">
 <b>Figure 2.1:</b> Wheel Velocity Constraint Geometry
 </p> 
 
 Isolate the $\rho_i \dot{\beta}_i$ term
+
 The first equation defines the velocity component along the $y$-axis:
+
 $$\dot{y}_{ci} = \rho_i \dot{\beta}_i \cos \phi_i$$
 
 Rearranging this equation to solve for $\rho_i \dot{\beta}_i$:
+
 $$\rho_i \dot{\beta}_i = \frac{\dot{y}_{ci}}{\cos \phi_i}$$
 
 Substitute into the $x$-axis velocity equation
 The velocity component along the $x$-axis is given by:
+
 $$\dot{x}_{ci} = \omega_i a_i - \rho_i \dot{\beta}_i \sin \phi_i$$
 
 Substituting the expression for $\rho_i \dot{\beta}_i$ from Step 1 into this equation:
+
 $$\dot{x}_{ci} = \omega_i a_i - \left(\frac{\dot{y}_{ci}}{\cos \phi_i}\right) \sin \phi_i$$
 
 Since $\frac{\sin \phi_i}{\cos \phi_i} = \tan \phi_i$, this simplifies to:
+
 $$\dot{x}_{ci} = \omega_i a_i - \dot{y}_{ci} \tan \phi_i$$
 
 Solve for $\omega_i$
 Rearrange the terms to isolate $w_i a_i$:
+
 $$\omega_i a_i = \dot{x}_{ci} + \dot{y}_{ci} \tan \phi_i$$
 
 Divide both sides by $a_i$:
+
 $$\omega_i = \frac{1}{a_i} (\dot{x}_{ci} + \dot{y}_{ci} \tan \phi_i)$$
 
 Finally, the linear combination is rewritten in a standard state-space or kinematic matrix format:
+
 <a id="eq1"></a>
+
 $$
 \omega_i
- =
- \begin{bmatrix} 
- \frac{1}{a_i} & 
- \frac{1}{a_i} 
- \tan \phi_i 
- \end{bmatrix}
- \begin{bmatrix} 
- \dot{x}_{ci} \\ 
- \dot{y}_{ci} 
- \end{bmatrix}
- \hspace{1cm} - eq(1)
- $$
+=
+\begin{bmatrix} 
+\frac{1}{a_i} & 
+\frac{1}{a_i} 
+\tan \phi_i  
+\end{bmatrix}
+\begin{bmatrix} 
+\dot{x}_{ci} \\ 
+\dot{y}_{ci} 
+\end{bmatrix}
+\hspace{1cm} - eq(1)
+$$
 
 **Equation (1)** <br>
 [Jump to Equation (5)](#eq5)
@@ -175,6 +199,7 @@ $$
 **Assumptions - Considering Angular Velocity $r = 0$**
 
 The wheel-frame velocity vector is defined as:
+
 $$
 {}^{Ci}V_{Ci}
 =
@@ -185,11 +210,13 @@ $$
 $$
 
 Velocities obtained along the $x_B$ and $y_B$ axes <br>
-Along $x_B$    -->     $\dot{x}_{Ci} \cos\theta_{Bi} - \dot{y}_{Ci} \sin\theta_{Bi}$ <br>
 
-Along $y_B$    -->     $\dot{x}_{Ci} \sin\theta_{Bi} + \dot{y}_{Ci} \cos\theta_{Bi}$
+Along $x_B$    --> $\dot{x}_{Ci} \cos\theta_{Bi} - \dot{y}_{Ci} \sin\theta_{Bi}$ <br>
+
+Along $y_B$    --> $\dot{x}_{Ci} \sin\theta_{Bi} + \dot{y}_{Ci} \cos\theta_{Bi}$
 
 Representing the velocity vectors in form of transformation matrix for Velocity vectors with respect to the Body.
+
 $$
 {}^{B}_{Ci}R 
 = 
@@ -198,7 +225,9 @@ $$
 \sin\theta_{Bi} & \cos\theta_{Bi}
 \end{bmatrix}
 $$
+
 <a id="eq2"></a>    
+
 $$
 {}^{B}V_{Ci}
 =
@@ -217,7 +246,7 @@ $$
 \dot{y}_{Ci}
 \end{bmatrix}
 \hspace{1cm} - eq(2)
-$$      
+$$ 
 
 **Equation (2)**  
 [Jump to Equation (3)](#eq3)
@@ -225,13 +254,14 @@ $$
 ---
 ### 2.3 Including Robot Angular Velocity
 ---
-![Effect of Robot Angular Velocity on Wheel Velocities](<Effect of Robot Angular Velocity on Wheel Velocities.png>)
+![Effect of Robot Angular Velocity on Wheel Velocities](images/Effect%20of%20Robot%20Angular%20Velocity%20on%20Wheel%20Velocities.png)
 
 <p align="center">
 <b>Figure 2.2:</b> Effect of Robot Angular Velocity on Wheel Velocities
 </p> 
 
-Velocity equation along $x_B$ axis
+Velocity equation along $x_B$ axis :
+
 $$
 u - r d_{yi}
 =
@@ -240,7 +270,8 @@ u - r d_{yi}
 \dot{y}_{Ci}\sin\theta_{Bi}
 $$
 
-Velocity equation along $y_B$ axis
+Velocity equation along $y_B$ axis :
+
 $$
 v + r d_{xi}
 =
@@ -250,7 +281,9 @@ v + r d_{xi}
 $$
 
 Experessing the Velocity vectors in terms of Velocity Matrix    
+
 <a id="eq3"></a>
+
 $$
 {}^{B}V_{Ci}
 =
@@ -299,12 +332,11 @@ Multiplying both sides by $({{}^{B}_{Ci}R})^{T}$ ,we get,
 <a id="eq4"></a>
 
 $$
- \begin{bmatrix} 
- \dot{x}_{ci} \\ 
- \dot{y}_{ci} 
- \end{bmatrix}
-
- = 
+\begin{bmatrix} 
+\dot{x}_{ci} \\ 
+\dot{y}_{ci} 
+\end{bmatrix}
+= 
 \begin{bmatrix}
 \cos\theta_{Bi} & \sin\theta_{Bi} \\
 -\sin\theta_{Bi} & \cos\theta_{Bi}
@@ -326,32 +358,33 @@ $$
 Substituting the wheel-frame velocity expression from [Equation (4)](#eq4)
 into the wheel velocity constraint equation from [Equation (1)](#eq1),
 we obtain the general wheel kinematic model:
+
 <a id="eq5"></a>
 
 $$ 
 w_i
-
- = 
- \begin{bmatrix} 
- \frac{1}{a_i} & 
- \frac{1}{a_i} 
- \tan \phi_i 
- \end{bmatrix} 
- \begin{bmatrix}
- \cos\theta_{Bi} & \sin\theta_{Bi} \\
- -\sin\theta_{Bi} & \cos\theta_{Bi}
- \end{bmatrix}
- \begin{bmatrix}
- 1 & 0 & -d_{yi} \\
- 0 & 1 & d_{xi}
- \end{bmatrix}
- \begin{bmatrix}
- u \\
- v \\
- r
- \end{bmatrix}
- \hspace{1cm} - eq(5)
+= 
+\begin{bmatrix} 
+\frac{1}{a_i} & 
+\frac{1}{a_i} 
+\tan \phi_i 
+\end{bmatrix} 
+\begin{bmatrix}
+\cos\theta_{Bi} & \sin\theta_{Bi} \\
+-\sin\theta_{Bi} & \cos\theta_{Bi}
+\end{bmatrix}
+\begin{bmatrix}
+1 & 0 & -d_{yi} \\
+0 & 1 & d_{xi}
+\end{bmatrix}
+\begin{bmatrix}
+u \\
+v \\
+r
+\end{bmatrix}
+\hspace{1cm} - eq(5)
 $$
+
 **Equation (5)**
 
 <!-- 
@@ -391,7 +424,8 @@ a_1 = a \\
 \end{aligned}
 $$
 
-For the Right Wheel - 
+For the Right Wheel -
+
 $$
 \begin{aligned}
 d_{y2} = -d \\
@@ -409,30 +443,28 @@ $$
 Therefore, from [Equation (5)](#eq5)
 
 $$ 
-\omega_i
-
- = 
- \begin{bmatrix} 
- \frac{1}{a_i} & 
- \frac{1}{a_i} 
- \tan \phi_i 
- \end{bmatrix} 
- \begin{bmatrix}
- \cos\theta_{Bi} &
-  \sin\theta_{Bi} \\
- -\sin\theta_{Bi} &
-  \cos\theta_{Bi}
- \end{bmatrix}
- \begin{bmatrix}
- 1 & 0 & -d_{yi} \\
- 0 & 1 & d_{xi}
- \end{bmatrix}
- \begin{bmatrix}
- u \\
- v \\
- r
- \end{bmatrix}
- \hspace{1cm} - eq(5)
+\omega_i = 
+\begin{bmatrix} 
+\frac{1}{a_i} & 
+\frac{1}{a_i} 
+\tan \phi_i 
+\end{bmatrix} 
+\begin{bmatrix}
+\cos\theta_{Bi} &
+\sin\theta_{Bi} \\
+-\sin\theta_{Bi} &
+\cos\theta_{Bi}
+\end{bmatrix}
+\begin{bmatrix}
+1 & 0 & -d_{yi} \\
+0 & 1 & d_{xi}
+\end{bmatrix}
+\begin{bmatrix}
+u \\
+v \\
+r
+\end{bmatrix}
+\hspace{1cm} - eq(5)
 $$
 
 ---
@@ -463,16 +495,16 @@ Representing these Angular Velocity Equations into a Matrix Form
 
 $$
 \begin{bmatrix}
-\omega_1 \\[6pt]
+\omega_1 \\
 \omega_2
 \end{bmatrix}
 =
 \begin{bmatrix}
-\frac{1}{a} & -\frac{d}{a} \\[6pt]
+\frac{1}{a} & -\frac{d}{a} \\
 \frac{1}{a} & \frac{d}{a}
 \end{bmatrix}
 \begin{bmatrix}
-u \\[6pt]
+u \\
 r
 \end{bmatrix}
 $$
@@ -488,21 +520,22 @@ Comparing the above equation with the inverse differential kinematic form,
 
 $$
 \begin{bmatrix}
-\omega_1 \\[6pt]
+\omega_1 \\
 \omega_2
 \end{bmatrix}
 =
 \begin{bmatrix}
-\frac{1}{a} & -\frac{d}{a} \\[6pt]
+\frac{1}{a} & -\frac{d}{a} \\
 \frac{1}{a} & \frac{d}{a}
 \end{bmatrix}
 \begin{bmatrix}
-u \\[6pt]
+u \\
 r
 \end{bmatrix}
 $$
 
 is in the form of,
+
 $$
 \omega = W^{-1}\zeta   
 $$
@@ -511,6 +544,7 @@ To get this in form of Forward Differential Kinematics,
 We have already derived the matrix .
 
 [Forward Differential Kinemtics](#fdk)
+
 $$
 \zeta = W\omega
 $$
@@ -530,6 +564,7 @@ r
 \omega_2 
 \end{bmatrix}
 $$ 
+
 <a id="wfdk"></a>
 
 From the above the Velocity Transformation Matrix,  we get 
@@ -548,33 +583,33 @@ $$
 So What we derived earlier, is completely based on continous time-pose propogation :
 $$
 \begin{bmatrix}
-\dot{x} \\[6pt]
-\dot{y} \\[6pt]
+\dot{x} \\
+\dot{y} \\
 \dot{\psi}
 \end{bmatrix}
 =
 \begin{bmatrix}
-u\cos\psi - v\sin\psi \\[6pt]
-u\sin\psi + v\cos\psi \\[6pt]
+u\cos\psi - v\sin\psi \\
+u\sin\psi + v\cos\psi \\
 r
 \end{bmatrix}
 $$
 
 $$
 \begin{bmatrix}
-\dot{x} \\[6pt]
-\dot{y} \\[6pt]
+\dot{x} \\
+\dot{y} \\
 \dot{\psi}
 \end{bmatrix}
 =
 \begin{bmatrix}
-\cos\psi & -\sin\psi & 0 \\[6pt]
-\sin\psi & \cos\psi & 0 \\[6pt]
+\cos\psi & -\sin\psi & 0 \\
+\sin\psi & \cos\psi & 0 \\
 0 & 0 & 1
 \end{bmatrix}
 \begin{bmatrix}
-u \\[6pt]
-v \\[6pt]
+u \\
+v \\
 r
 \end{bmatrix}
 $$
@@ -582,16 +617,17 @@ $$
 As for Differential Drive Robot, $v=0$
 
 The continous time-pose equations become, 
+
 $$
 \begin{bmatrix}
-\dot{x} \\[6pt]
-\dot{y} \\[6pt]
+\dot{x} \\
+\dot{y} \\
 \dot{\psi}
-\end{bmatrix}
+\end{bmatrix} 
 =
 \begin{bmatrix}
-u\cos\psi  \\[6pt]
-u\sin\psi  \\[6pt]
+u\cos\psi \\
+u\sin\psi \\
 r
 \end{bmatrix}
 $$
@@ -603,9 +639,10 @@ Continous time pose equations mean --> instataneous updates -->  $dt \rightarrow
 What they are expressing is that ok at this point of time, exactly at that point of time 
 
 Let's say,
+
 $$
 t= 10 sec
-\hspace{1cm} 
+\hspace{1cm}
 \dot{x} = 2 m/s
 $$
 
@@ -622,11 +659,11 @@ $$
 means :
 
 $$
-x(t) = \int u(t)\cos(\psi(t))\,dt
+x(t) = \int u(t)\cos(\psi(t))dt
 $$
 
 $$ 
-\psi(t) = \int r\,dt
+\psi(t) = \int r dt
 $$
 
 What integration means add tiny motion continously, 
@@ -697,54 +734,47 @@ This is called a **forward finite difference approximation**.
 Then rearranging, we get :
 
 $$
-x_{k+1}
-=
+x_{k+1} =
 x_k + \dot{x}_k \Delta t
 $$
 
 In continous time equation, 
+
 $$
 \dot{x} = u\cos\psi
 $$
 
-Using Euler Forward Discretization, 
+Using Euler Forward Discretization,
+
 $$
-\dot{x} 
-\approx
+\dot{x}\approx
 \frac{x_{k+1} -x_k}{\Delta t}
 $$
 
 Substituting, we get :
 
 $$ 
-\frac{x_{k+1} -x_k}{\Delta t}
-=
+\frac{x_{k+1} -x_k}{\Delta t} =
 u_k\cos\psi_k
 $$
 
 Rearranging, we get: 
 $$
-x_{k+1}
-= 
-x_{k} 
-+
+x_{k+1} = 
+x_{k} +
 u_k\cos\psi_k\Delta t
 $$
 
 Similarly :
 $$
-y_{k+1}
-= 
-y_{k} 
-+
+y_{k+1} = 
+y_{k} +
 u_k\sin\psi_k\Delta t
 $$
 
 $$
-\psi_{k+1}
-= 
-\psi_{k} 
-+
+\psi_{k+1} = 
+\psi_{k} +
 r_k\Delta t
 $$
 
@@ -767,28 +797,22 @@ $$
 Final Discrete Time-pose Propogation equations become :
 
 $$
-x_{k+1}
-= 
-x_{k} 
-+
+x_{k+1}= 
+x_{k} +
 \frac{a}{2}(\omega_{1,k}+\omega_{2,k})
 \cos\psi_k\Delta t
 $$
 
 $$
-y_{k+1}
-= 
-y_{k} 
-+
+y_{k+1}= 
+y_{k} +
 \frac{a}{2}(\omega_{1,k}+\omega_{2,k})
 \sin\psi_k\Delta t
 $$
 
 $$
-\psi_{k+1}
-= 
-\psi_{k} 
-+
+\psi_{k+1}= 
+\psi_{k}+
 \frac{a}{2d}(-\omega_{1,k}+\omega_{2,k})
 \Delta t
 $$
@@ -869,20 +893,21 @@ $$
 
 then : 
 $$
-u \neq 0
+u\neq 0
 \hspace{1cm}
 and
 \hspace{1cm}
-r \neq 0
+r\neq 0
 $$
 
 For Elliptical or Arbitrary Curved Motion :
+
 $$
-u \neq constant 
+u\neq constant 
 $$
 
 $$
-r \neq constant
+r\neq constant
 $$
 
 The key difference for this arbitrary curved motion is that the linear velocity $u$ and Angular Velocity $r$ of the Robot are constantly changing with respect to time, resulting in the following motion.

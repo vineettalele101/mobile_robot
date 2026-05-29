@@ -221,9 +221,7 @@ Velocities obtained along the $x_B$ and $y_B$ axes
 Along $x_B$:
 
 $$
-\dot{x}_{Ci}\cos(\theta_{Bi})
--
-\dot{y}_{Ci}\sin(\theta_{Bi})
+\dot{x}_{Ci}\cos(\theta_{Bi}) - \dot{y}_{Ci}\sin(\theta_{Bi})
 $$
 
 Along $y_B$:
@@ -289,8 +287,7 @@ $$
 \begin{aligned}
 u - rd_{yi}
 &=
-\dot{x}_{Ci}\cos(\theta_{Bi})
--
+\dot{x}_{Ci}\cos(\theta_{Bi}) -
 \dot{y}_{Ci}\sin(\theta_{Bi})
 \end{aligned}
 $$

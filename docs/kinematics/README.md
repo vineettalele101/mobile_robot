@@ -20,7 +20,7 @@ In Cartesian Co-ordinate System, we have 3 mutually perpendicular axes $(x,y,z)$
 When we get to the frames, we define two different reference frames one for the world (that will be fixed) and other for the mobile robot (can translate and change orientation ). <br>
 
 ---
-### World Frame \{$W$\}  - 
+### World Frame $\{W\}$  - 
 ---
 The world frame is the fixed global reference frame in which the robot position is observed.
 Convention used :
@@ -37,7 +37,7 @@ The World Frame does not move with the robot.
           O-------> +X_W
 
 ---
-### Robot Base Frame \{$B$\} - 
+### Robot Base Frame $\{B\}$ - 
 ---
 
 The Robot Frame is attached to the center of the body.

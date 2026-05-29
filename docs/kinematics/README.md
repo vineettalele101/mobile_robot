@@ -140,7 +140,6 @@ $$
 \sin\psi & \cos\psi & 0 \\
 0 & 0 & 1
 \end{bmatrix}
-\,
 \begin{bmatrix}
 u \\
 v \\

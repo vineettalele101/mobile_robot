@@ -19,28 +19,31 @@
 </p>
 
 $$
+\begin{aligned}
 \begin{bmatrix}
 \dot{x} \\
 \dot{y} \\
 \dot{\psi}
 \end{bmatrix}
-=
+&=
 \begin{bmatrix}
 u\cos\psi - v\sin\psi \\
 u\sin\psi + v\cos\psi \\
 r
 \end{bmatrix}
+\end{aligned}
 $$
 
 Representing above matrix in more simplified way, 
 
 $$
+\begin{aligned}
 \begin{bmatrix}
 \dot{x} \\
 \dot{y} \\
 \dot{\psi}
 \end{bmatrix}
-=
+&=
 \begin{bmatrix}
 \cos\psi & -\sin\psi & 0 \\
 \sin\psi & \cos\psi & 0 \\
@@ -51,6 +54,7 @@ u \\
 v \\
 r
 \end{bmatrix}
+\end{aligned}
 $$
 
 This Matrix is represented in more simplified way, 
@@ -176,18 +180,19 @@ Finally, the linear combination is rewritten in a standard state-space or kinema
 <a id="eq1"></a>
 
 $$
+\begin{aligned}
 \omega_i
-=
+&=
 \begin{bmatrix} 
 \frac{1}{a_i} & 
-\frac{1}{a_i} 
-\tan \phi_i  
+\frac{1}{a_i}\tan \phi_i
 \end{bmatrix}
 \begin{bmatrix} 
 \dot{x}_{ci} \\ 
-\dot{y}_{ci} 
+\dot{y}_{ci}
 \end{bmatrix}
-\hspace{1cm} - eq(1)
+\end{aligned}
+\qquad \text{- eq(1)}
 $$
 
 **Equation (1)** <br>
@@ -201,36 +206,41 @@ $$
 The wheel-frame velocity vector is defined as:
 
 $$
+\begin{aligned}
 {}^{Ci}V_{Ci}
-=
+&=
 \begin{bmatrix}
 \dot{x}_{Ci} \\
 \dot{y}_{Ci}
 \end{bmatrix}
+\end{aligned}
 $$
 
 Velocities obtained along the $x_B$ and $y_B$ axes <br>
 
-Along $x_B$    --> $\dot{x}_{Ci} \cos\theta_{Bi} - \dot{y}_{Ci} \sin\theta_{Bi}$ <br>
+Along $x_B$ --> $\dot{x}_{Ci} \cos\theta_{Bi} - \dot{y}_{Ci} \sin\theta_{Bi}$ <br>
 
-Along $y_B$    --> $\dot{x}_{Ci} \sin\theta_{Bi} + \dot{y}_{Ci} \cos\theta_{Bi}$
+Along $y_B$ --> $\dot{x}_{Ci} \sin\theta_{Bi} + \dot{y}_{Ci} \cos\theta_{Bi}$
 
 Representing the velocity vectors in form of transformation matrix for Velocity vectors with respect to the Body.
 
 $$
+\begin{aligned}
 {}^{B}_{Ci}R 
-= 
+&= 
 \begin{bmatrix}
 \cos\theta_{Bi} & -\sin\theta_{Bi} \\
 \sin\theta_{Bi} & \cos\theta_{Bi}
 \end{bmatrix}
+\end{aligned}
 $$
 
 <a id="eq2"></a>    
 
 $$
+\begin{aligned}
 {}^{B}V_{Ci}
-=
+&=
 {}^{B}_{Ci}R
 \begin{bmatrix}
 \dot{x}_{Ci} \\
@@ -245,7 +255,8 @@ $$
 \dot{x}_{Ci} \\
 \dot{y}_{Ci}
 \end{bmatrix}
-\hspace{1cm} - eq(2)
+\end{aligned}
+\qquad \text{- eq(2)}
 $$ 
 
 **Equation (2)**  
@@ -263,7 +274,7 @@ $$
 Velocity equation along $x_B$ axis :
 
 $$
-u - r d_{yi}
+u - rd_{yi}
 =
 \dot{x}_{Ci}\cos\theta_{Bi}
 -
@@ -273,7 +284,7 @@ $$
 Velocity equation along $y_B$ axis :
 
 $$
-v + r d_{xi}
+v + rd_{xi}
 =
 \dot{x}_{Ci}\sin\theta_{Bi}
 +
@@ -285,8 +296,9 @@ Experessing the Velocity vectors in terms of Velocity Matrix
 <a id="eq3"></a>
 
 $$
+\begin{aligned}
 {}^{B}V_{Ci}
-=
+&=
 \begin{bmatrix}
 1 & 0 & -d_{yi} \\
 0 & 1 & d_{xi}
@@ -296,7 +308,8 @@ u \\
 v \\
 r
 \end{bmatrix}
-\hspace{1cm} - eq(3)
+\end{aligned}
+\qquad \text{- eq(3)}
 $$
 
 **Equation (3)**  
@@ -308,6 +321,7 @@ $$
 From [Equation (2)](#eq2) and [Equation (3)](#eq3), we can say that:
 
 $$
+\begin{aligned}
 \begin{bmatrix}
 \cos\theta_{Bi} & -\sin\theta_{Bi} \\
 \sin\theta_{Bi} & \cos\theta_{Bi}
@@ -316,7 +330,7 @@ $$
 \dot{x}_{Ci} \\
 \dot{y}_{Ci}
 \end{bmatrix}
-=
+&=
 \begin{bmatrix}
 1 & 0 & -d_{yi} \\
 0 & 1 & d_{xi}
@@ -326,17 +340,19 @@ u \\
 v \\
 r
 \end{bmatrix}
+\end{aligned}
 $$  
 
 Multiplying both sides by $({{}^{B}_{Ci}R})^{T}$ ,we get, 
 <a id="eq4"></a>
 
 $$
+\begin{aligned}
 \begin{bmatrix} 
 \dot{x}_{ci} \\ 
 \dot{y}_{ci} 
 \end{bmatrix}
-= 
+&= 
 \begin{bmatrix}
 \cos\theta_{Bi} & \sin\theta_{Bi} \\
 -\sin\theta_{Bi} & \cos\theta_{Bi}
@@ -350,7 +366,8 @@ u \\
 v \\
 r
 \end{bmatrix}
-\hspace{1cm} - eq(4)
+\end{aligned}
+\qquad \text{- eq(4)}
 $$
 
 **Equation (4)**
@@ -361,9 +378,10 @@ we obtain the general wheel kinematic model:
 
 <a id="eq5"></a>
 
-$$ 
+$$
+\begin{aligned} 
 w_i
-= 
+&= 
 \begin{bmatrix} 
 \frac{1}{a_i} & 
 \frac{1}{a_i} 
@@ -382,7 +400,8 @@ u \\
 v \\
 r
 \end{bmatrix}
-\hspace{1cm} - eq(5)
+\end{aligned}
+\qquad \text{- eq(5)}
 $$
 
 **Equation (5)**
@@ -408,9 +427,11 @@ Robot Parameters used in derivation :
 | $2d$ | Wheel Seperation |
 | $\omega_1$ | Angular Velocity of Left Wheel |
 | $\omega_2$ | Angular Velocity of Right Wheel |
+
 ---
 ### 3.1 Differential Drive Parameters
 ---
+
 Defining the parameters to be put into [Equation (5)](#eq5) for a Differential Drive Robot -
 
 For the Left Wheel - 
@@ -494,11 +515,12 @@ $$
 Representing these Angular Velocity Equations into a Matrix Form
 
 $$
+\begin{aligned}
 \begin{bmatrix}
 \omega_1 \\
 \omega_2
 \end{bmatrix}
-=
+&=
 \begin{bmatrix}
 \frac{1}{a} & -\frac{d}{a} \\
 \frac{1}{a} & \frac{d}{a}
@@ -507,6 +529,7 @@ $$
 u \\
 r
 \end{bmatrix}
+\begin{aligned}
 $$
 
 ---
@@ -519,11 +542,12 @@ Following the above derived Velocity Transformation Matrix,
 Comparing the above equation with the inverse differential kinematic form,
 
 $$
+\begin{aligned}
 \begin{bmatrix}
 \omega_1 \\
 \omega_2
 \end{bmatrix}
-=
+&=
 \begin{bmatrix}
 \frac{1}{a} & -\frac{d}{a} \\
 \frac{1}{a} & \frac{d}{a}
@@ -532,6 +556,7 @@ $$
 u \\
 r
 \end{bmatrix}
+\end{aligned}
 $$
 
 is in the form of,
@@ -550,11 +575,12 @@ $$
 $$
 
 $$
+\begin{aligned}
 \begin{bmatrix} 
 u \\ 
 r 
 \end{bmatrix} 
-= 
+&= 
 \begin{bmatrix} 
 \frac{a}{2} & \frac{a}{2} \\ 
 -\frac{a}{2d} & \frac{a}{2d} 
@@ -563,6 +589,7 @@ r
 \omega_1 \\ 
 \omega_2 
 \end{bmatrix}
+\end{aligned}
 $$ 
 
 <a id="wfdk"></a>
@@ -582,26 +609,29 @@ $$
 ## 4. Discrete Time-Pose Propogation
 So What we derived earlier, is completely based on continous time-pose propogation :
 $$
+\begin{aligned}
 \begin{bmatrix}
 \dot{x} \\
 \dot{y} \\
 \dot{\psi}
 \end{bmatrix}
-=
+&=
 \begin{bmatrix}
 u\cos\psi - v\sin\psi \\
 u\sin\psi + v\cos\psi \\
 r
 \end{bmatrix}
+\begin{aligned}
 $$
 
 $$
+\begin{aligned}
 \begin{bmatrix}
 \dot{x} \\
 \dot{y} \\
 \dot{\psi}
 \end{bmatrix}
-=
+&=
 \begin{bmatrix}
 \cos\psi & -\sin\psi & 0 \\
 \sin\psi & \cos\psi & 0 \\
@@ -612,6 +642,7 @@ u \\
 v \\
 r
 \end{bmatrix}
+\begin{aligned}
 $$
 
 As for Differential Drive Robot, $v=0$
@@ -619,17 +650,19 @@ As for Differential Drive Robot, $v=0$
 The continous time-pose equations become, 
 
 $$
+\begin{aligned}
 \begin{bmatrix}
 \dot{x} \\
 \dot{y} \\
 \dot{\psi}
 \end{bmatrix} 
-=
+&=
 \begin{bmatrix}
 u\cos\psi \\
 u\sin\psi \\
 r
 \end{bmatrix}
+\begin{aligned}
 $$
 
 ### 4.1 Why do we need Discrete Time-Pose Propogation 
@@ -670,7 +703,7 @@ What integration means add tiny motion continously,
 
 Let's say every instant robot moves $0.0001 m$ , then
 
-`$0.0001 + 0.0001 + 0.0001 + ....$`
+`0.0001 + 0.0001 + 0.0001 + ....`
 
 accumulates complete motion. That infinite accumulation is what the integration represents here.
 
@@ -734,8 +767,11 @@ This is called a **forward finite difference approximation**.
 Then rearranging, we get :
 
 $$
-x_{k+1} =
+\begin{aligned}
+x_{k+1} 
+&=
 x_k + \dot{x}_k \Delta t
+\end{aligned}
 $$
 
 In continous time equation, 
@@ -760,15 +796,15 @@ $$
 
 Rearranging, we get: 
 $$
-x_{k+1} = 
-x_{k} +
+x_{k+1}= 
+x_{k}+
 u_k\cos\psi_k\Delta t
 $$
 
 Similarly :
 $$
-y_{k+1} = 
-y_{k} +
+y_{k+1}= 
+y_{k}+
 u_k\sin\psi_k\Delta t
 $$
 

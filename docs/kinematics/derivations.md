@@ -529,7 +529,7 @@ $$
 u \\
 r
 \end{bmatrix}
-\begin{aligned}
+\end{aligned}
 $$
 
 ---
@@ -621,7 +621,7 @@ u\cos\psi - v\sin\psi \\
 u\sin\psi + v\cos\psi \\
 r
 \end{bmatrix}
-\begin{aligned}
+\end{aligned}
 $$
 
 $$
@@ -642,7 +642,7 @@ u \\
 v \\
 r
 \end{bmatrix}
-\begin{aligned}
+\end{aligned}
 $$
 
 As for Differential Drive Robot, $v=0$
@@ -662,7 +662,7 @@ u\cos\psi \\
 u\sin\psi \\
 r
 \end{bmatrix}
-\begin{aligned}
+\end{aligned}
 $$
 
 ### 4.1 Why do we need Discrete Time-Pose Propogation 

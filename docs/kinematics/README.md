@@ -16,7 +16,7 @@ If our Robot moves from a point A to point B (let's say in a straight line motio
 Towards the end of this we conclude that for a Robot to know its position, orientation and other factors (like Velocity,etc.) it needs to have a Reference. <br>
 Without a reference frame, the robot may still move physically, but its motion cannot be described, measured, or interpreted meaningfully..<br>
 For stating a reference frame we need to state a Co-ordinate System, and here we are going with Cartesian Co-ordinate System. <br>
-In Cartesian Co-ordinate System, we have 3 mutually perpendicular axes (x,y,z), but as our motion is in plane we can go for only 2 axes (x,y).<br>
+In Cartesian Co-ordinate System, we have 3 mutually perpendicular axes $(x,y,z)$, but as our motion is in plane we can go for only 2 axes $(x,y)$.<br>
 When we get to the frames, we define two different reference frames one for the world (that will be fixed) and other for the mobile robot (can translate and change orientation ). <br>
 
 ---
@@ -128,22 +128,25 @@ The Robot Velocities expressed (transformed) in terms of world frame to describe
 The Transformation matrix generally represented as:
  
 $$
+\begin{aligned}
 \begin{bmatrix}
 \dot{x} \\
 \dot{y} \\
 \dot{\psi}
 \end{bmatrix}
-=
+&=
 \begin{bmatrix}
 \cos\psi & -\sin\psi & 0 \\
 \sin\psi & \cos\psi & 0 \\
 0 & 0 & 1
 \end{bmatrix}
+\,
 \begin{bmatrix}
 u \\
 v \\
 r
 \end{bmatrix}
+\end{aligned}
 $$
 
 This Matrix maps the Robot Frame Motion to Global (World Frame) Motion.

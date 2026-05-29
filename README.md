@@ -7,10 +7,14 @@ Lab executes the core math and then implements it in Python trying to get the gi
 
 ## Current Progress 
 
-- Project initialized using 'uv'
-- Virtual env created
-- YAML Configuration system added
-- Basic Project Structure Organized
+* Repository structure and `uv` environment setup completed
+* Differential drive kinematics derived and documented
+* Forward and inverse kinematics implemented
+* Discrete-time pose propagation implemented
+* Straight, circular arc, and in-place rotation motion validated
+* Kinematics documentation added and GitHub markdown formatting cleaned
+* Currently working on truth-state simulation and encoder modeling
+
 
 ## Project Structure 
 
@@ -28,7 +32,11 @@ mobile_robot/
 │   └── robot.yaml
 docs/
 ├── kinematics/
-│   └── README.md
+│   ├── README.md
+│   ├── derivations.md
+│   ├── notation.md
+│   ├── references.md
+│   └── images/
 ├── encoders/
 │   └── README.md
 ├── imu/

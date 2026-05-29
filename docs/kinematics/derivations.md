@@ -903,7 +903,7 @@ $$
 
 then : 
 $$
- u = 0 
+u = 0 
 $$
 
 Which means that there is no linear velocity, while only the orientation of the mobile robot is changing, concluding $x_W$ and $y_W$ are not changing for the mobile robot frame, while only $\psi_W$ is changing. 

@@ -218,9 +218,28 @@ $$
 
 Velocities obtained along the $x_B$ and $y_B$ axes <br>
 
-Along $x_B$ --> $\dot{x}_{Ci} \cos\theta_{Bi} - \dot{y}_{Ci} \sin\theta_{Bi}$ <br>
+Along $x_B$ :
+$$
+\begin{aligned}
+\dot{x}_{Ci}
+\cos\theta_{Bi}
+- 
+\dot{y}_{Ci} 
+\sin\theta_{Bi}
+\end{aligned}
+$$
+<br>
 
-Along $y_B$ --> $\dot{x}_{Ci} \sin\theta_{Bi} + \dot{y}_{Ci} \cos\theta_{Bi}$
+Along $y_B$ 
+$$
+\begin{aligned}
+\dot{x}_{Ci} 
+\sin\theta_{Bi} 
++ 
+\dot{y}_{Ci} 
+\cos\theta_{Bi}
+\end{aligned}
+$$
 
 Representing the velocity vectors in form of transformation matrix for Velocity vectors with respect to the Body.
 
@@ -246,7 +265,7 @@ $$
 \dot{x}_{Ci} \\
 \dot{y}_{Ci}
 \end{bmatrix}
-=
+&=
 \begin{bmatrix}
 \cos\theta_{Bi} & -\sin\theta_{Bi} \\
 \sin\theta_{Bi} & \cos\theta_{Bi}
@@ -274,21 +293,25 @@ $$
 Velocity equation along $x_B$ axis :
 
 $$
-u - rd_{yi}
-=
-\dot{x}_{Ci}\cos\theta_{Bi}
+\begin{aligned}
+u - r d_{yi}
+&=
+\dot{x}_{Ci}\cos(\theta_{Bi})
 -
-\dot{y}_{Ci}\sin\theta_{Bi}
+\dot{y}_{Ci}\sin(\theta_{Bi})
+\end{aligned}
 $$
 
 Velocity equation along $y_B$ axis :
 
 $$
+\begin{aligned}
 v + rd_{xi}
-=
-\dot{x}_{Ci}\sin\theta_{Bi}
+&=
+\dot{x}_{Ci}\sin(\theta_{Bi})
 +
-\dot{y}_{Ci}\cos\theta_{Bi}
+\dot{y}_{Ci}\cos(\theta_{Bi})
+\end{aligned}
 $$
 
 Experessing the Velocity vectors in terms of Velocity Matrix    

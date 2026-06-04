@@ -15,16 +15,6 @@ robot :
     max_angular_velocity : 2.0 # rad/s
     max_wheel_angular_velocity : 20.0 # rad/s
 
-# ================================
-# GROUND TRUTH PARAMETERS
-# ================================
-
-# These represent the REAL robot inside the simulator
-
-truth_model:
-  wheel_radius: 0.05
-  wheel_separation: 0.20
-
 # =========================================
 # ESTIMATOR PARAMETERS
 # =========================================
@@ -35,6 +25,11 @@ estimator_model:
   wheel_separation: 0.20
 
 # =========================================
-# ENCODER CONFIGURATION
+# SIMULATION SETTINGS
 # =========================================
 
+simulation:
+  dt: 0.01  # time step for the simulation in seconds
+  duration: 10.0  # total duration of the simulation in seconds
+
+  

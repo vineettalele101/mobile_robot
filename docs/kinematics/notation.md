@@ -201,18 +201,10 @@ $$
 | $x_{k+1}$      | Updated x-position after propagation                  |
 | $y_{k+1}$      | Updated y-position after propagation                  |
 | $\psi_{k+1}$   | Updated heading after propagation                     |
-| $\dot{x}$      | Instantaneous rate of change of x-position            |
-| $\dot{y}$      | Instantaneous rate of change of y-position            |
-| $\dot{\psi}$   | Instantaneous angular velocity of robot heading       |
-| $u$            | Linear velocity in robot body frame                   |
-| $v$            | Lateral velocity in robot body frame                  |
-| $r$            | Angular velocity (yaw rate)                           |
 | $u_k$          | Linear velocity during timestep $k$                   |
 | $r_k$          | Angular velocity during timestep $k$                  |
 | $\omega_{1,k}$ | Left wheel angular velocity at timestep $k$           |
 | $\omega_{2,k}$ | Right wheel angular velocity at timestep $k$          |
-| $a$            | Wheel radius                                          |
-| $d$            | Half wheel separation distance                        |
 | $\cos\psi_k$   | Projection of robot forward motion onto global x-axis |
 | $\sin\psi_k$   | Projection of robot forward motion onto global y-axis |
 

@@ -18,5 +18,25 @@ for _ in range(1000):
         sim.psi
     )
 
-plotter.run_full_report(logger)
+# SAVE LOGS
+import os
 
+path = os.path.join("logs", "A_log.csv")
+logger.save_csv(path)
+
+# SAVE PLOTS
+
+plotter.plot_trajectory(
+    save_path="plots/A_trajectory.png",
+    title="Experiment A Trajectory"
+)
+
+plotter.plot_time_series(
+    save_path = "plots/A_time_series.png",
+    title ="Experiment A State vs Time"
+)
+
+plotter.plot_heading(
+    save_path = "plots/A_heading.png",
+    title = "Experiment A Heading Visualization"
+)

@@ -1,6 +1,7 @@
 import numpy as np
 import matplotlib.pyplot as plt
 from mobile_robot.logger import Logger
+import os
 
 
 class Plotter:
@@ -9,7 +10,19 @@ class Plotter:
         self.logger = logger
 
     # 1. Trajectory Plot (x vs y)
-    def plot_trajectory(self, title="Trajectory"):
+
+    def plot_trajectory(self, save_path=None, title="Trajectory"):
+
+        # fallback path if none given
+        if save_path is None:
+            save_path = "plots/trajectory.png"
+
+        # ONLY create folder if folder exists in path
+        folder = os.path.dirname(save_path)
+
+        if folder:  # prevents '' error
+            os.makedirs(folder, exist_ok=True)
+        
         logger = self.logger
         plt.figure()
         plt.plot(logger.x, logger.y)
@@ -17,11 +30,24 @@ class Plotter:
         plt.ylabel("Y")
         plt.title(title)
         plt.axis("equal")
-        plt.grid()
-        plt.show()
+        plt.grid(True)
 
+        plt.savefig(save_path)
+        plt.close()
+
+ 
     # 2. Time-series plots
-    def plot_time_series(self):
+    def plot_time_series(self,save_path=None,title="Time Series"):
+        # fallback path if none given
+        if save_path is None:
+            save_path = "plots/time_series.png"
+
+        # ONLY create folder if folder exists in path
+        folder = os.path.dirname(save_path)
+
+        if folder:  # prevents '' error
+            os.makedirs(folder, exist_ok=True)
+
         logger = self.logger
         plt.figure()
 
@@ -40,12 +66,25 @@ class Plotter:
         plt.ylabel("Psi")
         plt.xlabel("Time")
         plt.grid()
-
-        plt.suptitle("State vs Time")
-        plt.show()
+        
+        plt.title(title)
+        plt.tight_layout()
+        plt.savefig(save_path)
+        plt.close()
 
     # 3. Heading Visualization
-    def plot_heading(self):
+    def plot_heading(self,save_path=None,title="Heading"):
+
+        # fallback path if none given
+        if save_path is None:
+            save_path = "plots/heading.png"
+
+        # ONLY create folder if folder exists in path
+        folder = os.path.dirname(save_path)
+
+        if folder:  # prevents '' error
+            os.makedirs(folder, exist_ok=True)
+
         logger = self.logger
         plt.figure()
 
@@ -65,14 +104,8 @@ class Plotter:
 
         plt.xlabel("X")
         plt.ylabel("Y")
-        plt.title("Trajectory with Heading")
+        plt.title(title)
         plt.axis("equal")
         plt.grid()
-
-        plt.show()
-
-    # 4. Full Report
-    def run_full_report(self, logger):
-        self.plot_trajectory("Robot Trajectory (XY)")
-        self.plot_time_series()
-        self.plot_heading()
+        plt.savefig(save_path)
+        plt.close()

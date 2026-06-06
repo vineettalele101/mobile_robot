@@ -1,6 +1,5 @@
-import kinematics
-import numpy as np
-from config_loader import load_config
+from mobile_robot import kinematics
+from mobile_robot.config_loader import load_config
 
 config = load_config("config/robot.yaml")
 
@@ -9,9 +8,9 @@ class TruthSimulator:
         self.config = config
         self.a = self.config["robot"]["wheel_radius"]
         self.d = self.config["robot"]["wheel_separation"] / 2
-        self.x = 0.0
-        self.y = 0.0
-        self.psi = 0.0
+        self.x = self.config["initial_pose"]["init_x"]
+        self.y = self.config["initial_pose"]["init_y"]
+        self.psi = self.config["initial_pose"]["init_psi"]
         self.time = 0.0
         self.dt = self.config["simulation"]["dt"]
 

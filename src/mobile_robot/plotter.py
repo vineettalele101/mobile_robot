@@ -1,16 +1,18 @@
-import matplotlib.pyplot as plt
 import numpy as np
+import matplotlib.pyplot as plt
+from mobile_robot.logger import Logger
 
-class Plotter :
 
-    def __init__(self,logger) :
+class Plotter:
+
+    def __init__(self, logger):
         self.logger = logger
 
     # 1. Trajectory Plot (x vs y)
-
-    def plot_trajectory(self,logger, title = "Trajectory"):
+    def plot_trajectory(self, title="Trajectory"):
+        logger = self.logger
         plt.figure()
-        plt.plot(logger.x,logger.y)
+        plt.plot(logger.x, logger.y)
         plt.xlabel("X")
         plt.ylabel("Y")
         plt.title(title)
@@ -18,9 +20,9 @@ class Plotter :
         plt.grid()
         plt.show()
 
-    # 2. Time-series plots (x,y,psi vs time)
-
-    def plot_time_series(self, logger):
+    # 2. Time-series plots
+    def plot_time_series(self):
+        logger = self.logger
         plt.figure()
 
         plt.subplot(3, 1, 1)
@@ -42,9 +44,9 @@ class Plotter :
         plt.suptitle("State vs Time")
         plt.show()
 
-    # 3. Heading Visualization 
-
-    def plot_heading(self, logger):
+    # 3. Heading Visualization
+    def plot_heading(self):
+        logger = self.logger
         plt.figure()
 
         plt.plot(logger.x, logger.y)
@@ -52,7 +54,14 @@ class Plotter :
         dx = np.cos(logger.psi)
         dy = np.sin(logger.psi)
 
-        plt.quiver(logger.x, logger.y, dx, dy, scale=20)
+        step = 25  # show every 5th point
+        plt.quiver(
+            logger.x[::step],
+            logger.y[::step],
+            np.cos(logger.psi[::step]),
+            np.sin(logger.psi[::step]),
+            scale=20
+            )
 
         plt.xlabel("X")
         plt.ylabel("Y")
@@ -61,10 +70,9 @@ class Plotter :
         plt.grid()
 
         plt.show()
-    
-    # 4. Full Plot Analysis 
 
+    # 4. Full Report
     def run_full_report(self, logger):
-        self.plot_trajectory(logger, "Robot Trajectory (XY)")
-        self.plot_time_series(logger)
-        self.plot_heading(logger)
+        self.plot_trajectory("Robot Trajectory (XY)")
+        self.plot_time_series()
+        self.plot_heading()

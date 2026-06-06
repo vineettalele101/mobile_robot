@@ -16,6 +16,16 @@ robot :
     max_wheel_angular_velocity : 20.0 # rad/s
 
 # =========================================
+# INITIAL POSE
+# =========================================
+# These are the inital parameters of pose(x,y,psi)
+
+initial_pose :
+  init_x : 0.0 # in meters
+  init_y : 0.0 # in meters
+  init_psi : 0.0 # in radians (0 degrees)
+
+# =========================================
 # ESTIMATOR PARAMETERS
 # =========================================
 # These are the parameters assumed by odometry

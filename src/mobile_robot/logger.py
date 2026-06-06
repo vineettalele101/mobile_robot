@@ -6,8 +6,9 @@ class Logger :
         self.psi = []
 
     def log(self,time,x,y,psi) :
-        self.time.append(time)
-        self.x.append(x)
-        self.y.append(y)
-        self.psi.append(psi)
+        self.time.append(round(time,3))
+        self.x.append(round(x,3))
+        self.y.append(round(y,3))
+        self.psi.append(round(psi,3))
+
         

@@ -15,7 +15,7 @@ def forward_kinematics(a, d, omega_1, omega_2):
     Calculate the linear and angular velocity of a differential drive robot.
 
     Parameters:
-    wheel_radius (a) (float): Th    te radius of the wheels (in meters).
+    wheel_radius (a) (float): The radius of the wheels (in meters).
     half_wheel_separation (d) (float): The distance between from center to (in meters).
     left_wheel_angular_velocity (omega_1) (float): The angular velocity of the left wheel (in radians per second).
     right_wheel_angular_velocity (omega_2) (float): The angular velocity of the right wheel (in radians per second).
@@ -54,16 +54,48 @@ def wrap_angle(angle):
     """
     Wrap an angle to the range [-pi, pi].
 
+    Why are we wrapping angles?
+
+    Angles are periodic, meaning that multiple numerical values can
+    represent the same physical orientation. For example:
+
+        0 rad      = 2π rad = 4π rad
+        π/2 rad    = 5π/2 rad
+        -π/3 rad   = 17π/3 rad
+
+    Although these values are mathematically different, they correspond
+    to the same robot heading.
+
+    During repeated pose propagation, heading is continuously updated by
+
+        ψ_new = ψ_old + ωΔt
+
+    which can cause the heading value to grow without bound
+    (0, 2π, 4π, 6π, ...).
+
+    Wrapping keeps the heading within the standard interval [-π, π].
+    This provides a unique and consistent representation of orientation,
+    making angle comparisons, error calculations, plotting, and control
+    algorithms easier and less error-prone.
+
+    For example:
+
+        17π/3 → -π/3
+
+    because both represent the same physical orientation, but -π/3 lies
+    inside the chosen range.
+
     Parameters:
-    angle (float): The angle to be wrapped (in radians).
+        angle (float): Angle in radians.
 
     Returns:
-    float: The wrapped angle (in radians).
+        float: Equivalent angle wrapped to [-π, π].
     """
     while angle > math.pi:
         angle -= 2.0 * math.pi
     while angle < -math.pi:
         angle += 2.0 * math.pi
+
     return angle
 
 def propagate_pose(x, y, psi, u, r, dt):

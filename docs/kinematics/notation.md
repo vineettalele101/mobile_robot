@@ -125,8 +125,7 @@ $$
 ## Global Velocity Vector
 
 $$
-\dot{\eta}
-=
+\dot{\eta}=
 \begin{bmatrix}
 \dot{x} \\
 \dot{y} \\
@@ -137,8 +136,7 @@ $$
 ## Body Velocity Vector
 
 $$
-\zeta
-=
+\zeta=
 \begin{bmatrix}
 u \\
 v \\
@@ -149,8 +147,7 @@ $$
 ## Wheel Velocity Vector
 
 $$
-{}^{Ci}V_{Ci}
-=
+{}^{Ci}V_{Ci}=
 \begin{bmatrix}
 \dot{x}_{Ci} \\
 \dot{y}_{Ci}

@@ -195,7 +195,7 @@ The main robot parameters are:
 | $\omega_2$ | Angular Velocity of Right Wheel |
 
 ---
-
+<a id="idk"></a>
 ## Inverse Differential Kinematics 
 
 Robot has to move this way --> Wheels will move that way 
@@ -239,6 +239,7 @@ This form is useful for :
 - trajectory tracking
 - motion control
 ---
+<a id="fdk"></a>
 ## Forward Differential Kinematics 
 
 Wheels move this way --> Robot will move that way 
@@ -252,6 +253,7 @@ $$
 $$
 r = \frac{a}{2d}(-\omega_1+\omega_2)
 $$
+
 
 ## Discrete Time-Pose Propagation 
 
@@ -279,6 +281,7 @@ $$
 
 These equations define the instantaneous robot motion in the world frame.
 
+<a id="efd"></a>
 ### Euler Forward Discretization 
 
 Using Euler Forward discretization,
@@ -307,13 +310,13 @@ $$
 r_k\Delta t
 $$
 
+
+
 **Key Assumption :**
 
 Over sufficiently small timestep $\Delta t$ , linear and angular velocities remain approximately constant.
 
 Substituting the Discrete time-pose propagation equations in Wheeled Forward Differential Kinematics Equations , we get 
-
-<a id="dtpp"></a>
 
 $$
 u_k = \frac{a}{2}(\omega_{1,k}+\omega_{2,k})
@@ -362,6 +365,11 @@ Larger timesteps increase numerical integration error.
 
 ## 6. Equation to Code Traceability 
 
+| Equations | File | Function |
+| --- | --- | --- |
+| [Forward Kinematics](#fdk) | kinematics.py | forward_kinematics() |
+| [Inverse Kinematics](#idk) | kinematics.py | inverse_kinematics() |
+| [Euler Forward Discretization](#efd) | kinematics.py | propagate_pose() |
 
 
 

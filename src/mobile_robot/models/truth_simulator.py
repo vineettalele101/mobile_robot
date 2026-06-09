@@ -1,5 +1,5 @@
-from mobile_robot import kinematics
-from mobile_robot.config_loader import load_config
+from mobile_robot.models import kinematics
+from mobile_robot.config.config_loader import load_config
 
 config = load_config("config/robot.yaml")
 
@@ -31,6 +31,7 @@ sim = TruthSimulator(config)
 
 
 '''
+Just to quickly verify if our truth_simulator is working or not.
 # Verifying Straight Line Motion 
 for i in range(5):
     sim.step(10.0, 10.0)

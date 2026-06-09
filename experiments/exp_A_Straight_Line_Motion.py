@@ -1,7 +1,8 @@
-from mobile_robot.truth_simulator import TruthSimulator
-from mobile_robot.logger import Logger
-from mobile_robot.plotter import Plotter
-from mobile_robot.config_loader import load_config
+from mobile_robot.models.truth_simulator import TruthSimulator
+from mobile_robot.utils.logger import Logger
+from mobile_robot.utils.plotter import Plotter
+from mobile_robot.config.config_loader import load_config
+
 # Experiment A Straight Line Motion
 
 config = load_config("config/robot.yaml")

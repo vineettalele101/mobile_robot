@@ -1,6 +1,6 @@
 import numpy as np
 import matplotlib.pyplot as plt
-from mobile_robot.logger import Logger
+from mobile_robot.utils.logger import Logger
 import os
 
 

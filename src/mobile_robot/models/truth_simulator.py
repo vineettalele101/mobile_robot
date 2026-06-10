@@ -8,9 +8,9 @@ class TruthSimulator:
         self.config = config
         self.r = self.config["robot"]["wheel_radius"]
         self.d = self.config["robot"]["wheel_separation"] / 2
-        self.x = self.config["initial_pose"]["init_x"]
-        self.y = self.config["initial_pose"]["init_y"]
-        self.psi = self.config["initial_pose"]["init_psi"]
+        self.x = self.config["simulation"]["initial_pose"]["x"]
+        self.y = self.config["simulation"]["initial_pose"]["y"]
+        self.psi = self.config["simulation"]["initial_pose"]["psi"]
         self.time = 0.0
         self.dt = self.config["simulation"]["dt"]
 

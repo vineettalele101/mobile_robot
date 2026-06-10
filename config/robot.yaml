@@ -3,32 +3,24 @@
 # ================================
 
 robot :
-  wheel_radius : 0.05      # in meters
-  wheel_separation : 0.20  # distance between the two wheels in meters
+  wheel_radius : 0.05                 # in meters
+  wheel_separation : 0.20             # distance between the two wheels in meters
 
   body :
-    length : 0.3           # in meters
-    width : 0.22           # in meters
+    length : 0.3                      # in meters
+    width : 0.22                      # in meters
   
   limits :
-    max_linear_velocity : 1.0  # m/s
-    max_angular_velocity : 2.0 # rad/s
+    max_linear_velocity : 1.0         # m/s
+    max_angular_velocity : 2.0        # rad/s
     max_wheel_angular_velocity : 20.0 # rad/s
-
-# =========================================
-# INITIAL POSE
-# =========================================
-# These are the inital parameters of pose(x,y,psi)
-
-initial_pose :
-  init_x : 0.0 # in meters
-  init_y : 0.0 # in meters
-  init_psi : 0.0 # in radians (0 degrees)
 
 # =========================================
 # ESTIMATOR PARAMETERS
 # =========================================
-# These are the parameters assumed by odometry
+# These parameters are used by wheel odometry.
+# They may intentionally differ from the true robot
+# parameters during mismatch experiments.
 
 estimator_model:
   wheel_radius: 0.05
@@ -39,7 +31,40 @@ estimator_model:
 # =========================================
 
 simulation:
-  dt: 0.01  # time step for the simulation in seconds
+  dt: 0.01        # time step for the simulation in seconds
   duration: 10.0  # total duration of the simulation in seconds
 
-  
+  initial_pose :
+    x : 0.0       # in meters
+    y : 0.0       # in meters
+    psi : 0.0     # in radians (0 degrees)
+
+# ==========================================
+# ENCODER PARAMETERS
+# ==========================================
+
+encoders:
+  cpr: 360                     # Counts / revolution
+
+  gearbox_ratio: 1.0           # motor revolutions / wheel revolution
+  mounted_on_motor: false
+
+  quantization_enabled: true
+
+  noise_enabled: false
+  noise_std: 0.0              # counts
+
+  bias_enabled: false
+  bias: 0.0                   # counts
+
+  left_scale_factor: 1.0      # dimensionless
+  right_scale_factor: 1.0     # dimensionless
+
+# ==========================================
+# FILTER PARAMETERS
+# ==========================================
+
+filters:
+  moving_average:
+    enabled: false
+    window_size: 5             # number of smaples

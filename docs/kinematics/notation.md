@@ -22,11 +22,11 @@ differential drive robots.
 | $\psi$| Orientation of robot body frame ${B}$ relative to world frame ${W}$ |
 | $\theta_{Bi}$ | Orientation of wheel frame ${C_i}$ relative to robot body frame ${B}$ |
 |$\dot{\psi}$| Angular velocity of robot orientation |
-|$r$ | Angular velocity of robot body about the $z$-axis |
+|$\omega$ | Angular velocity of robot body about the $z$-axis |
 
 For Planar Mobile Robots, <br>
 $$
-r=\dot{\psi}
+\omega =\dot{\psi}
 $$
 
 ---
@@ -36,8 +36,8 @@ $$
 
 | Symbol | Description |
 |---|---|
-| $x_W$ | Global horizontal axis |
-| $y_W$ | Global vertical axis |
+| $x$ | Global horizontal axis |
+| $y$ | Global vertical axis |
 
 ## Body Frame
 
@@ -61,7 +61,7 @@ $$
 |---|---|
 | $u$ | Linear velocity along $x_B$ |
 | $v$ | Linear velocity along $y_B$ |
-| $r$ | Angular velocity of robot body about $z$ axis |
+| $\omega$ | Angular velocity of robot body about $z$ axis |
 | $\psi$ | Orientation of robot body in world frame |
 
 ---
@@ -82,7 +82,7 @@ $$
 
 | Symbol | Description |
 |---|---|
-| $a_i$ | Radius of wheel $i$ |
+| $r_i$ | Radius of wheel $i$ |
 | $\omega_i$ | Angular velocity of wheel $i$ |
 | $\phi_i$ | Angle between the robot frame $\{B\}$ to the Wheel frame $\{C_i\}$  |
 | $\beta_i$ | Rotational velocity of passive roller |
@@ -103,7 +103,7 @@ $$
 
 | Symbol | Description |
 |---|---|
-| $a$ | Radius of differential drive wheel |
+| $r$ | Radius of differential drive wheel |
 | $2d$ | Distance between left and right wheels |
 | $\omega_1$ | Angular velocity of left wheel |
 | $\omega_2$ | Angular velocity of right wheel |
@@ -140,7 +140,7 @@ $$
 \begin{bmatrix}
 u \\
 v \\
-r
+\omega
 \end{bmatrix}
 $$
 
@@ -199,7 +199,7 @@ $$
 | $y_{k+1}$      | Updated y-position after propagation                  |
 | $\psi_{k+1}$   | Updated heading after propagation                     |
 | $u_k$          | Linear velocity during timestep $k$                   |
-| $r_k$          | Angular velocity during timestep $k$                  |
+| $\omega_{k}$          | Angular velocity during timestep $k$                  |
 | $\omega_{1,k}$ | Left wheel angular velocity at timestep $k$           |
 | $\omega_{2,k}$ | Right wheel angular velocity at timestep $k$          |
 | $\cos\psi_k$   | Projection of robot forward motion onto global x-axis |
@@ -233,7 +233,7 @@ u(t) \approx u_k
 $$
 
 $$
-r(t) \approx r_k
+\omega(t) \approx \omega_{k}
 $$
 
 This assumes that linear and angular velocities remain approximately constant during one timestep.

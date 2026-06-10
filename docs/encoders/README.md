@@ -97,7 +97,7 @@ Estimated Robot Motion
 | CPR | Counts Per Revolution |
 | $\Delta$count | Change in encoder count |
 | $\theta$ | Wheel angle |
-| $a$ | Wheel radius |
+| $r$ | Wheel radius |
 
 ### Assumptions
 

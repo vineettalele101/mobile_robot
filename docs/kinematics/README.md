@@ -30,11 +30,11 @@ Convention used :
 
 The World Frame does not move with the robot.
 
-        +Y_W
+          +Y
           ^
           |
           |
-          O-------> +X_W
+          O-------> +X
 
 ---
 ### Robot Base Frame $\{B\}$ - 
@@ -62,17 +62,17 @@ The Robot pose is represented as :
 $$
 X = 
 \begin{bmatrix}
-x_W	    \\
-y_W     \\
+x	    \\
+y     \\
 \psi
 \end{bmatrix}
 $$
 
-- $x_W$ - Robot position measured along the world-frame X-axis
-- $y_W$ - Robot position measured along the world-frame Y-axis
+- $x$ - Robot position measured along the world-frame X-axis
+- $y$ - Robot position measured along the world-frame Y-axis
 - $\psi$ - Heading angle of the Robot Frame with respect to the world frame
 
-The heading angle $\psi$ is measured counterclockwise from the world-frame $X_W$ axis to the robot-frame $x_B$ axis.
+The heading angle $\psi$ is measured counterclockwise from the world-frame $x$ axis to the robot-frame $x_B$ axis.
 
 - Positive heading rotation is defined as counterclockwise.
 - Heading angles are represented in radians.
@@ -94,8 +94,8 @@ In the world frame, the robot position changes as:
 
 $$
 \begin{bmatrix}
-\dot{x}_W \\
-\dot{y}_W \\
+\dot{x} \\
+\dot{y} \\
 \dot{\psi}
 \end{bmatrix}
 $$
@@ -108,14 +108,14 @@ $$
 \begin{bmatrix}
 u	\\
 v \\
-r
+\omega
 \end{bmatrix}
 $$
 
 where : <br>
 $u$ -> Linear velocity along $x_B$ <br>
 $v$ -> Lateral velocity along $y_B$ <br>
-$r$ -> Angular Velocity about robot body $z$ axis
+$\omega$ -> Angular Velocity about robot body $z$ axis
 
 For differential Drive Robot: 
 $v=0$, because conventional wheels have infinite lateral resistance (no slip allowed) under ideal conditions.
@@ -143,7 +143,7 @@ $$
 \begin{bmatrix}
 u \\
 v \\
-r
+\omega
 \end{bmatrix}
 \end{aligned}
 $$
@@ -172,7 +172,7 @@ and
 \begin{bmatrix}
 u \\
 v \\
-r
+\omega
 \end{bmatrix}
 $$
 
@@ -189,7 +189,7 @@ The Robot motion is completely defined by :
 The main robot parameters are:
 | Symbol | Meaning |
 | --- | --- |
-| $a$ | Wheel Radius |
+| $r$ | Wheel Radius |
 | $2d$ | Wheel Separation |
 | $\omega_1$ | Angular Velocity of Left Wheel |
 | $\omega_2$ | Angular Velocity of Right Wheel |
@@ -205,33 +205,36 @@ For the Left Wheel, we get,
 
 $$
 \omega_1 = 
-\frac{1}{a} 
-(u -rd)
+\frac{1}{r} 
+(u -\omega d)
 $$
 
 For the Right Wheel, we get,
 
 $$
 \omega_2 = 
-\frac{1}{a} 
-(u +rd)
+\frac{1}{r} 
+(u + \omega d)
 $$
 
 Representing these Angular Velocity Equations into a Matrix Form
 
 $$
+\begin{aligned}
 \begin{bmatrix}
 \omega_1 \\
 \omega_2
-\end{bmatrix} =
+\end{bmatrix}
+&=
 \begin{bmatrix}
-\frac{1}{a} & -\frac{d}{a} \\
-\frac{1}{a} & \frac{d}{a}
+\frac{1}{r} & -\frac{d}{r} \\
+\frac{1}{r} & \frac{d}{r}
 \end{bmatrix}
 \begin{bmatrix}
 u \\
-r
+\omega
 \end{bmatrix}
+\end{aligned}
 $$
 
 This form is useful for :
@@ -247,11 +250,11 @@ Wheels move this way --> Robot will move that way
 Equations for the Linear Velocity $u$ and Angular Velocity $r$ are obtained as: <br>
 
 $$
-u = \frac{a}{2}(\omega_1+\omega_2)
+u = \frac{r}{2}(\omega_1+\omega_2)
 $$
 
 $$
-r = \frac{a}{2d}(-\omega_1+\omega_2)
+\omega = \frac{r}{2d}(-\omega_1+\omega_2)
 $$
 
 
@@ -275,7 +278,7 @@ $$
 \begin{bmatrix}
 u\cos\psi  \\
 u\sin\psi  \\
-r
+\omega
 \end{bmatrix}
 $$
 
@@ -307,7 +310,7 @@ $$
 $$
 \psi_{k+1}= 
 \psi_{k}+
-r_k\Delta t
+\omega_{k}\Delta t
 $$
 
 
@@ -319,11 +322,11 @@ Over sufficiently small timestep $\Delta t$ , linear and angular velocities rema
 Substituting the Discrete time-pose propagation equations in Wheeled Forward Differential Kinematics Equations , we get 
 
 $$
-u_k = \frac{a}{2}(\omega_{1,k}+\omega_{2,k})
+u_k = \frac{r}{2}(\omega_{1,k}+\omega_{2,k})
 $$
 
 $$
-r_k = \frac{a}{2d}(-\omega_{1,k}+\omega_{2,k})
+\omega_{k} = \frac{r}{2d}(-\omega_{1,k}+\omega_{2,k})
 $$
 
 Final Discrete Time-pose Propagation equations become :
@@ -331,21 +334,21 @@ Final Discrete Time-pose Propagation equations become :
 $$
 x_{k+1}= 
 x_{k}+
-\frac{a}{2}(\omega_{1,k}+\omega_{2,k})
+\frac{r}{2}(\omega_{1,k}+\omega_{2,k})
 \cos\psi_k\Delta t
 $$
 
 $$
 y_{k+1}= 
 y_{k}+
-\frac{a}{2}(\omega_{1,k}+\omega_{2,k})
+\frac{r}{2}(\omega_{1,k}+\omega_{2,k})
 \sin\psi_k\Delta t
 $$
 
 $$
 \psi_{k+1}= 
 \psi_{k}+
-\frac{a}{2d}(-\omega_{1,k}+\omega_{2,k})
+\frac{r}{2d}(-\omega_{1,k}+\omega_{2,k})
 \Delta t
 $$
 

@@ -29,7 +29,7 @@ $$
 \begin{bmatrix}
 u\cos\psi - v\sin\psi \\
 u\sin\psi + v\cos\psi \\
-r
+\omega
 \end{bmatrix}
 \end{aligned}
 $$
@@ -52,7 +52,7 @@ $$
 \begin{bmatrix}
 u \\
 v \\
-r
+\omega
 \end{bmatrix}
 \end{aligned}
 $$
@@ -156,24 +156,24 @@ $$\rho_i \dot{\beta}_i = \frac{\dot{y}_{ci}}{\cos \phi_i}$$
 Substitute into the $x$-axis velocity equation
 The velocity component along the $x$-axis is given by:
 
-$$\dot{x}_{ci} = \omega_i a_i - \rho_i \dot{\beta}_i \sin \phi_i$$
+$$\dot{x}_{ci} = \omega_i r_i - \rho_i \dot{\beta}_i \sin \phi_i$$
 
 Substituting the expression for $\rho_i \dot{\beta}_i$ from Step 1 into this equation:
 
-$$\dot{x}_{ci} = \omega_i a_i - \left(\frac{\dot{y}_{ci}}{\cos \phi_i}\right) \sin \phi_i$$
+$$\dot{x}_{ci} = \omega_i r_i - \left(\frac{\dot{y}_{ci}}{\cos \phi_i}\right) \sin \phi_i$$
 
 Since $\frac{\sin \phi_i}{\cos \phi_i} = \tan \phi_i$, this simplifies to:
 
-$$\dot{x}_{ci} = \omega_i a_i - \dot{y}_{ci} \tan \phi_i$$
+$$\dot{x}_{ci} = \omega_i r_i - \dot{y}_{ci} \tan \phi_i$$
 
 Solve for $\omega_i$
 Rearrange the terms to isolate $w_i a_i$:
 
-$$\omega_i a_i = \dot{x}_{ci} + \dot{y}_{ci} \tan \phi_i$$
+$$\omega_i r_i = \dot{x}_{ci} + \dot{y}_{ci} \tan \phi_i$$
 
 Divide both sides by $a_i$:
 
-$$\omega_i = \frac{1}{a_i} (\dot{x}_{ci} + \dot{y}_{ci} \tan \phi_i)$$
+$$\omega_i = \frac{1}{r_i} (\dot{x}_{ci} + \dot{y}_{ci} \tan \phi_i)$$
 
 Finally, the linear combination is rewritten in a standard state-space or kinematic matrix format:
 
@@ -184,8 +184,8 @@ $$
 \omega_i
 &=
 \begin{bmatrix} 
-\frac{1}{a_i} & 
-\frac{1}{a_i}\tan \phi_i
+\frac{1}{r_i} & 
+\frac{1}{r_i}\tan \phi_i
 \end{bmatrix}
 \begin{bmatrix} 
 \dot{x}_{ci} \\ 
@@ -201,7 +201,7 @@ $$
 ---
 ### 2.2 Velocity Representation in Wheel and Body Frames <br>
 ---
-**Assumptions - Considering Angular Velocity $r = 0$**
+**Assumptions - Considering Angular Velocity $\omega = 0$**
 
 The wheel-frame velocity vector is defined as:
 
@@ -285,7 +285,7 @@ Velocity equation along $x_B$ axis :
 
 $$
 \begin{aligned}
-u - rd_{yi}
+u - \omega d_{yi}
 &=
 \dot{x}_{Ci}\cos(\theta_{Bi}) -
 \dot{y}_{Ci}\sin(\theta_{Bi})
@@ -296,7 +296,7 @@ Velocity equation along $y_B$ axis :
 
 $$
 \begin{aligned}
-v + rd_{xi}
+v + \omega d_{xi}
 &=
 \dot{x}_{Ci}\sin(\theta_{Bi})
 +
@@ -319,7 +319,7 @@ $$
 \begin{bmatrix}
 u \\
 v \\
-r
+\omega
 \end{bmatrix}
 \end{aligned}
 \qquad \text{- eq(3)}
@@ -351,7 +351,7 @@ $$
 \begin{bmatrix}
 u \\
 v \\
-r
+\omega
 \end{bmatrix}
 \end{aligned}
 $$  
@@ -377,7 +377,7 @@ $$
 \begin{bmatrix}
 u \\
 v \\
-r
+\omega
 \end{bmatrix}
 \end{aligned}
 \qquad \text{- eq(4)}
@@ -396,8 +396,8 @@ $$
 w_i
 &= 
 \begin{bmatrix} 
-\frac{1}{a_i} & 
-\frac{1}{a_i} 
+\frac{1}{r_i} & 
+\frac{1}{r_i} 
 \tan \phi_i 
 \end{bmatrix} 
 \begin{bmatrix}
@@ -411,7 +411,7 @@ w_i
 \begin{bmatrix}
 u \\
 v \\
-r
+\omega
 \end{bmatrix}
 \end{aligned}
 \qquad \text{- eq(5)}
@@ -436,7 +436,7 @@ $$
 Robot Parameters used in derivation :
 | Symbol | Meaning |
 | ------ | ----------- |
-| $a$ | Wheel Radius |
+| $r$ | Wheel Radius |
 | $2d$ | Wheel Seperation |
 | $\omega_1$ | Angular Velocity of Left Wheel |
 | $\omega_2$ | Angular Velocity of Right Wheel |
@@ -453,7 +453,7 @@ $$
 \begin{aligned}
 d_{y1} = d \\
 d_{x1} = 0 \\
-a_1 = a \\
+r_1 = r \\
 \theta_{B1} = 0 
 \end{aligned}
 $$
@@ -464,7 +464,7 @@ $$
 \begin{aligned}
 d_{y2} = -d \\
 d_{x2} = 0 \\
-a_2 = a \\
+r_2 = r \\
 \theta_{B2} = 0
 \end{aligned}
 $$
@@ -479,8 +479,8 @@ Therefore, from [Equation (5)](#eq5)
 $$ 
 \omega_i = 
 \begin{bmatrix} 
-\frac{1}{a_i} & 
-\frac{1}{a_i} 
+\frac{1}{r_i} & 
+\frac{1}{r_i} 
 \tan \phi_i 
 \end{bmatrix} 
 \begin{bmatrix}
@@ -496,7 +496,7 @@ $$
 \begin{bmatrix}
 u \\
 v \\
-r
+\omega
 \end{bmatrix}
 \hspace{1cm} - eq(5)
 $$
@@ -513,16 +513,16 @@ For the Left Wheel, we get,
 
 $$
 \omega_1 = 
-\frac{1}{a} 
-(u -rd)
+\frac{1}{r} 
+(u -\omega d)
 $$
 
 For the Right Wheel, we get,
 
 $$
 \omega_2 = 
-\frac{1}{a} 
-(u +rd)
+\frac{1}{r} 
+(u + \omega d)
 $$
 
 Representing these Angular Velocity Equations into a Matrix Form
@@ -535,12 +535,12 @@ $$
 \end{bmatrix}
 &=
 \begin{bmatrix}
-\frac{1}{a} & -\frac{d}{a} \\
-\frac{1}{a} & \frac{d}{a}
+\frac{1}{r} & -\frac{d}{r} \\
+\frac{1}{r} & \frac{d}{r}
 \end{bmatrix}
 \begin{bmatrix}
 u \\
-r
+\omega
 \end{bmatrix}
 \end{aligned}
 $$
@@ -562,15 +562,16 @@ $$
 \end{bmatrix}
 &=
 \begin{bmatrix}
-\frac{1}{a} & -\frac{d}{a} \\
-\frac{1}{a} & \frac{d}{a}
+\frac{1}{r} & -\frac{d}{r} \\
+\frac{1}{r} & \frac{d}{r}
 \end{bmatrix}
 \begin{bmatrix}
 u \\
-r
+\omega
 \end{bmatrix}
 \end{aligned}
 $$
+
 
 is in the form of,
 
@@ -591,12 +592,12 @@ $$
 \begin{aligned}
 \begin{bmatrix} 
 u \\ 
-r 
+\omega
 \end{bmatrix} 
 &= 
 \begin{bmatrix} 
-\frac{a}{2} & \frac{a}{2} \\ 
--\frac{a}{2d} & \frac{a}{2d} 
+\frac{r}{2} & \frac{r}{2} \\ 
+-\frac{r}{2d} & \frac{r}{2d} 
 \end{bmatrix} 
 \begin{bmatrix} 
 \omega_1 \\ 
@@ -610,11 +611,11 @@ $$
 From the above the Velocity Transformation Matrix,  we get 
 
 $$
-u = \frac{a}{2}(\omega_1+\omega_2)
+u = \frac{r}{2}(\omega_1+\omega_2)
 $$
 
 $$
-r = \frac{a}{2d}(-\omega_1+\omega_2)
+r = \frac{r}{2d}(-\omega_1+\omega_2)
 $$
 
 [Jump back to Discrete Time-pose Propogation eqautions](#dtpp)
@@ -633,7 +634,7 @@ $$
 \begin{bmatrix}
 u\cos\psi - v\sin\psi \\
 u\sin\psi + v\cos\psi \\
-r
+\omega
 \end{bmatrix}
 \end{aligned}
 $$
@@ -654,7 +655,7 @@ $$
 \begin{bmatrix}
 u \\
 v \\
-r
+\omega
 \end{bmatrix}
 \end{aligned}
 $$
@@ -674,7 +675,7 @@ $$
 \begin{bmatrix}
 u\cos\psi \\
 u\sin\psi \\
-r
+\omega
 \end{bmatrix}
 \end{aligned}
 $$
@@ -710,7 +711,7 @@ x(t) = \int u(t)\cos(\psi(t))dt
 $$
 
 $$ 
-\psi(t) = \int r dt
+\psi(t) = \int \omega dt
 $$
 
 What integration means add tiny motion continously, 
@@ -742,7 +743,7 @@ u(t) = u_k
 $$
 
 $$ 
-r(t) = r_k
+\omega(t) = \omega_{k}
 $$
 
 during a very small time-frame (time-step), This above approximation is valid. 
@@ -827,7 +828,7 @@ $$
 $$
 \psi_{k+1} = 
 \psi_{k} +
-r_k\Delta t
+\omega_{k}\Delta t
 $$
 
 **Key Assumption :**
@@ -839,11 +840,11 @@ Substituting the Discrete time-pose propogation equations in our [Wheeled Forwar
 <a id="dtpp"></a>
 
 $$
-u_k = \frac{a}{2}(\omega_{1,k}+\omega_{2,k})
+u_k = \frac{r}{2}(\omega_{1,k}+\omega_{2,k})
 $$
 
 $$
-r_k = \frac{a}{2d}(-\omega_{1,k}+\omega_{2,k})
+\omega_{k} = \frac{r}{2d}(-\omega_{1,k}+\omega_{2,k})
 $$
 
 Final Discrete Time-pose Propogation equations become :
@@ -851,21 +852,21 @@ Final Discrete Time-pose Propogation equations become :
 $$
 x_{k+1}= 
 x_{k} +
-\frac{a}{2}(\omega_{1,k}+\omega_{2,k})
+\frac{r}{2}(\omega_{1,k}+\omega_{2,k})
 \cos\psi_k\Delta t
 $$
 
 $$
 y_{k+1}= 
 y_{k} +
-\frac{a}{2}(\omega_{1,k}+\omega_{2,k})
+\frac{r}{2}(\omega_{1,k}+\omega_{2,k})
 \sin\psi_k\Delta t
 $$
 
 $$
 \psi_{k+1}= 
 \psi_{k}+
-\frac{a}{2d}(-\omega_{1,k}+\omega_{2,k})
+\frac{r}{2d}(-\omega_{1,k}+\omega_{2,k})
 \Delta t
 $$
 
@@ -873,11 +874,11 @@ $$
 By Assumming the following cases in the [Wheeled Forward Differential Kinematics](#wfdk) Equations, 
 
 $$
-u = \frac{a}{2}(\omega_1+\omega_2)
+u = \frac{r}{2}(\omega_1+\omega_2)
 $$
 
 $$
-r = \frac{a}{2d}(-\omega_1+\omega_2)
+\omega = \frac{r}{2d}(-\omega_1+\omega_2)
 $$
 
 
@@ -890,10 +891,10 @@ $$
 then : 
 
 $$ 
-r = 0 
+\omega = 0 
 $$
 
-Which means there was no change in initial orientation, and so only $x_W$ and $y_W$ were the parameters which were changing. 
+Which means there was no change in initial orientation, and so only $x$ and $y$ were the parameters which were changing. 
 
 ### 5.2 Rotational Motion about itself
 
@@ -907,7 +908,7 @@ $$
 u = 0 
 $$
 
-Which means that there is no linear velocity, while only the orientation of the mobile robot is changing, concluding $x_W$ and $y_W$ are not changing for the mobile robot frame, while only $\psi_W$ is changing. 
+Which means that there is no linear velocity, while only the orientation of the mobile robot is changing, concluding $x$ and $y$ are not changing for the mobile robot frame, while only $\psi$ is changing. 
 
 ### 5.3 Circular Arc Motion 
 
@@ -922,7 +923,7 @@ u \neq 0
 \qquad
 and
 \qquad
-r \neq 0
+\omega \neq 0
 $$
 
 While for Circular Arc Motion (with Constant Radius) :
@@ -932,12 +933,12 @@ u = constant
 $$
 
 $$
-r = constant
+\omega = constant
 $$
 
-Which means that for getting a constant radius Circular Arc Motion,  Angular Velocities of both Wheels must be not equal to zero, resulting in both Linear Velocity about $x$ axis $u$ and Angular Velocity about $z$ axis of the robot are not equal to zero. 
+Which means that for getting a constant radius Circular Arc Motion,  Angular Velocities of both Wheels must be not equal to zero, resulting in both Linear Velocity about $x$ axis $u$ and Angular Velocity about $z$ axis $\omega$ of the robot are not equal to zero. 
 
-For producing a constant radius Circular Arc Motion, Linear Velocity $u$ and Angular Velocity $r$ of the robot must be constant. 
+For producing a constant radius Circular Arc Motion, Linear Velocity $u$ and Angular Velocity $\omega$ of the robot must be constant. 
 
 ### 5.4 Elliptical or Arbitrary Curved Motion 
 
@@ -952,7 +953,7 @@ u\neq 0
 \qquad
 and
 \qquad
-r\neq 0
+\omega \neq 0
 $$
 
 For Elliptical or Arbitrary Curved Motion :
@@ -962,10 +963,10 @@ u\neq constant
 $$
 
 $$
-r\neq constant
+\omega \neq constant
 $$
 
-The key difference for this arbitrary curved motion is that the linear velocity $u$ and Angular Velocity $r$ of the Robot are constantly changing with respect to time, resulting in the following motion.
+The key difference for this arbitrary curved motion is that the linear velocity $u$ and Angular Velocity $\omega$ of the Robot are constantly changing with respect to time, resulting in the following motion.
 
 
 

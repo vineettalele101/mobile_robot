@@ -46,10 +46,10 @@ Once the wheel angular displacement is known, the linear distance travelled by t
 The circumference of the wheel, 
 
 $$
-C = 2 \pi a
+C = 2 \pi r
 $$
 
-where $a$ : Wheel radius 
+where $r$ : Wheel radius 
 
 A full revolution corresponds to: 
 
@@ -62,7 +62,7 @@ $$
 and moves the wheel forward by :
 
 $$
-2 \pi a
+2 \pi r
 \hspace{1mm}
 \text{meters}
 $$
@@ -78,17 +78,17 @@ of a full revolution.
 Therefore, the distance travelled is: 
 
 $$
-d = 
+s = 
 \frac{\theta}{2\pi}
 \times
-2 \pi a
+2 \pi r
 $$
 
 Cancel $2 \pi$ :
 
 $$
 s = 
-a \theta
+r \theta
 $$
 
 This is the standard arc-length equation.

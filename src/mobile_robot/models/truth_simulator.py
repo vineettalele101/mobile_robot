@@ -6,7 +6,7 @@ config = load_config("config/robot.yaml")
 class TruthSimulator: 
     def __init__(self,config) :
         self.config = config
-        self.a = self.config["robot"]["wheel_radius"]
+        self.r = self.config["robot"]["wheel_radius"]
         self.d = self.config["robot"]["wheel_separation"] / 2
         self.x = self.config["initial_pose"]["init_x"]
         self.y = self.config["initial_pose"]["init_y"]
@@ -15,13 +15,13 @@ class TruthSimulator:
         self.dt = self.config["simulation"]["dt"]
 
     def step(self,omega_1,omega_2) :
-        u,r = kinematics.forward_kinematics(self.a,self.d,omega_1,omega_2)
-        print("u =",u,"r =",r)
+        u,omega = kinematics.forward_kinematics(self.r,self.d,omega_1,omega_2)
+        print("u =",u,"omega =",omega)
 
         dt = self.dt
         self.time += dt
 
-        updated_pose = kinematics.propagate_pose(self.x,self.y,self.psi,u,r,dt)
+        updated_pose = kinematics.propagate_pose(self.x,self.y,self.psi,u,omega,dt)
         print("Updated pose =",updated_pose)
         self.x,self.y,self.psi = updated_pose
         return updated_pose

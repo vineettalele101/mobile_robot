@@ -10,7 +10,7 @@ Contains:
 
 import math
 
-def forward_kinematics(a, d, omega_1, omega_2):
+def forward_kinematics(r, d, omega_1, omega_2):
     """
     Calculate the linear and angular velocity of a differential drive robot.
 
@@ -24,14 +24,14 @@ def forward_kinematics(a, d, omega_1, omega_2):
     tuple: A tuple containing the linear velocity (u) (in meters per second) and angular velocity (r) (in radians per second).
     """
     # Calculate linear velocity
-    u = a * (omega_1 + omega_2) / 2.0
+    u = r * (omega_1 + omega_2) / 2.0
     
     # Calculate angular velocity
-    r = a * (- omega_1 + omega_2) / (2.0 * d)
+    omega = r * (- omega_1 + omega_2) / (2.0 * d)
     
-    return u, r
+    return u, omega
 
-def inverse_kinematics(a, d , u, r):
+def inverse_kinematics(r, d , u, omega):
     """
     Calculate the angular velocities of the left and right wheels of a differential drive robot.
 
@@ -45,8 +45,8 @@ def inverse_kinematics(a, d , u, r):
     tuple: A tuple containing the angular velocity of the left wheel and the right wheel (in radians per second).
     """
     # Calculate angular velocity of left and right wheels
-    omega_1 = (u - d * r) / a
-    omega_2 = (u + d * r) / a
+    omega_1 = (u - d * omega) / r
+    omega_2 = (u + d * omega) / r
 
     return omega_1, omega_2
 
@@ -98,7 +98,7 @@ def wrap_angle(angle):
 
     return angle
 
-def propagate_pose(x, y, psi, u, r, dt):
+def propagate_pose(x, y, psi, u, omega, dt):
     """
     Propagate the pose of a differential drive robot given its current pose and velocities.
 
@@ -119,7 +119,7 @@ def propagate_pose(x, y, psi, u, r, dt):
     new_y = y + u * math.sin(psi) * dt
 
     # Update orientation
-    new_psi = wrap_angle(psi + r * dt)
+    new_psi = wrap_angle(psi + omega * dt)
     
     return new_x, new_y, new_psi
 

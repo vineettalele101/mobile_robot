@@ -105,8 +105,8 @@ $$
 |---|---|
 | $r$ | Radius of differential drive wheel |
 | $2d$ | Distance between left and right wheels |
-| $\omega_1$ | Angular velocity of left wheel |
-| $\omega_2$ | Angular velocity of right wheel |
+| $\omega_{l}$ | Angular velocity of left wheel |
+| $\omega_{r}$ | Angular velocity of right wheel |
 
 ---
 
@@ -199,9 +199,9 @@ $$
 | $y_{k+1}$      | Updated y-position after propagation                  |
 | $\psi_{k+1}$   | Updated heading after propagation                     |
 | $u_k$          | Linear velocity during timestep $k$                   |
-| $\omega_{k}$          | Angular velocity during timestep $k$                  |
-| $\omega_{1,k}$ | Left wheel angular velocity at timestep $k$           |
-| $\omega_{2,k}$ | Right wheel angular velocity at timestep $k$          |
+| $\omega_{k}$   | Angular velocity during timestep $k$                  |
+| $\omega_{l,k}$ | Left wheel angular velocity at timestep $k$           |
+| $\omega_{r,k}$ | Right wheel angular velocity at timestep $k$          |
 | $\cos\psi_k$   | Projection of robot forward motion onto global x-axis |
 | $\sin\psi_k$   | Projection of robot forward motion onto global y-axis |
 

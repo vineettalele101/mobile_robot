@@ -191,8 +191,8 @@ The main robot parameters are:
 | --- | --- |
 | $r$ | Wheel Radius |
 | $2d$ | Wheel Separation |
-| $\omega_1$ | Angular Velocity of Left Wheel |
-| $\omega_2$ | Angular Velocity of Right Wheel |
+| $\omega_{l}$ | Angular Velocity of Left Wheel |
+| $\omega_{r}$ | Angular Velocity of Right Wheel |
 
 ---
 <a id="idk"></a>
@@ -204,7 +204,7 @@ Equations of Angular Velocities obtained for a Differential Drive Robot :
 For the Left Wheel, we get, 
 
 $$
-\omega_1 = 
+\omega_{l} = 
 \frac{1}{r} 
 (u -\omega d)
 $$
@@ -212,7 +212,7 @@ $$
 For the Right Wheel, we get,
 
 $$
-\omega_2 = 
+\omega_{r} = 
 \frac{1}{r} 
 (u + \omega d)
 $$
@@ -222,8 +222,8 @@ Representing these Angular Velocity Equations into a Matrix Form
 $$
 \begin{aligned}
 \begin{bmatrix}
-\omega_1 \\
-\omega_2
+\omega_{l} \\
+\omega_{r}
 \end{bmatrix}
 &=
 \begin{bmatrix}
@@ -250,11 +250,11 @@ Wheels move this way --> Robot will move that way
 Equations for the Linear Velocity $u$ and Angular Velocity $r$ are obtained as: <br>
 
 $$
-u = \frac{r}{2}(\omega_1+\omega_2)
+u = \frac{r}{2}(\omega_{l}+\omega_{r})
 $$
 
 $$
-\omega = \frac{r}{2d}(-\omega_1+\omega_2)
+\omega = \frac{r}{2d}(-\omega_{l}+\omega_{r})
 $$
 
 
@@ -322,11 +322,11 @@ Over sufficiently small timestep $\Delta t$ , linear and angular velocities rema
 Substituting the Discrete time-pose propagation equations in Wheeled Forward Differential Kinematics Equations , we get 
 
 $$
-u_k = \frac{r}{2}(\omega_{1,k}+\omega_{2,k})
+u_k = \frac{r}{2}(\omega_{l,k}+\omega_{r,k})
 $$
 
 $$
-\omega_{k} = \frac{r}{2d}(-\omega_{1,k}+\omega_{2,k})
+\omega_{k} = \frac{r}{2d}(-\omega_{l,k}+\omega_{r,k})
 $$
 
 Final Discrete Time-pose Propagation equations become :
@@ -334,21 +334,21 @@ Final Discrete Time-pose Propagation equations become :
 $$
 x_{k+1}= 
 x_{k}+
-\frac{r}{2}(\omega_{1,k}+\omega_{2,k})
+\frac{r}{2}(\omega_{l,k}+\omega_{r,k})
 \cos\psi_k\Delta t
 $$
 
 $$
 y_{k+1}= 
 y_{k}+
-\frac{r}{2}(\omega_{1,k}+\omega_{2,k})
+\frac{r}{2}(\omega_{l,k}+\omega_{r,k})
 \sin\psi_k\Delta t
 $$
 
 $$
 \psi_{k+1}= 
 \psi_{k}+
-\frac{r}{2d}(-\omega_{1,k}+\omega_{2,k})
+\frac{r}{2d}(-\omega_{l,k}+\omega_{r,k})
 \Delta t
 $$
 

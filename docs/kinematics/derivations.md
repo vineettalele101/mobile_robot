@@ -438,8 +438,8 @@ Robot Parameters used in derivation :
 | ------ | ----------- |
 | $r$ | Wheel Radius |
 | $2d$ | Wheel Seperation |
-| $\omega_1$ | Angular Velocity of Left Wheel |
-| $\omega_2$ | Angular Velocity of Right Wheel |
+| $\omega_{l}$ | Angular Velocity of Left Wheel |
+| $\omega_{r}$ | Angular Velocity of Right Wheel |
 
 ---
 ### 3.1 Differential Drive Parameters
@@ -451,10 +451,10 @@ For the Left Wheel -
  
 $$
 \begin{aligned}
-d_{y1} = d \\
-d_{x1} = 0 \\
-r_1 = r \\
-\theta_{B1} = 0 
+d_{yl} = d \\
+d_{xl} = 0 \\
+r_l = r \\
+\theta_{Bl} = 0 
 \end{aligned}
 $$
 
@@ -462,10 +462,10 @@ For the Right Wheel -
 
 $$
 \begin{aligned}
-d_{y2} = -d \\
-d_{x2} = 0 \\
-r_2 = r \\
-\theta_{B2} = 0
+d_{yr} = -d \\
+d_{xr} = 0 \\
+r_r = r \\
+\theta_{Br} = 0
 \end{aligned}
 $$
 
@@ -512,7 +512,7 @@ By using [equation(5)](#eq5), We put the variables obtained for the left and rig
 For the Left Wheel, we get, 
 
 $$
-\omega_1 = 
+\omega_{l} = 
 \frac{1}{r} 
 (u -\omega d)
 $$
@@ -520,7 +520,7 @@ $$
 For the Right Wheel, we get,
 
 $$
-\omega_2 = 
+\omega_{r} = 
 \frac{1}{r} 
 (u + \omega d)
 $$
@@ -530,8 +530,8 @@ Representing these Angular Velocity Equations into a Matrix Form
 $$
 \begin{aligned}
 \begin{bmatrix}
-\omega_1 \\
-\omega_2
+\omega_{l} \\
+\omega_{r}
 \end{bmatrix}
 &=
 \begin{bmatrix}
@@ -557,8 +557,8 @@ Comparing the above equation with the inverse differential kinematic form,
 $$
 \begin{aligned}
 \begin{bmatrix}
-\omega_1 \\
-\omega_2
+\omega_{l} \\
+\omega_{r}
 \end{bmatrix}
 &=
 \begin{bmatrix}
@@ -600,8 +600,8 @@ u \\
 -\frac{r}{2d} & \frac{r}{2d} 
 \end{bmatrix} 
 \begin{bmatrix} 
-\omega_1 \\ 
-\omega_2 
+\omega_{l} \\ 
+\omega_{r}
 \end{bmatrix}
 \end{aligned}
 $$ 
@@ -611,11 +611,11 @@ $$
 From the above the Velocity Transformation Matrix,  we get 
 
 $$
-u = \frac{r}{2}(\omega_1+\omega_2)
+u = \frac{r}{2}(\omega_{l}+\omega_{r})
 $$
 
 $$
-r = \frac{r}{2d}(-\omega_1+\omega_2)
+r = \frac{r}{2d}(-\omega_{l}+\omega_{r})
 $$
 
 [Jump back to Discrete Time-pose Propogation eqautions](#dtpp)
@@ -840,11 +840,11 @@ Substituting the Discrete time-pose propogation equations in our [Wheeled Forwar
 <a id="dtpp"></a>
 
 $$
-u_k = \frac{r}{2}(\omega_{1,k}+\omega_{2,k})
+u_k = \frac{r}{2}(\omega_{l,k}+\omega_{r,k})
 $$
 
 $$
-\omega_{k} = \frac{r}{2d}(-\omega_{1,k}+\omega_{2,k})
+\omega_{k} = \frac{r}{2d}(-\omega_{l,k}+\omega_{r,k})
 $$
 
 Final Discrete Time-pose Propogation equations become :
@@ -852,21 +852,21 @@ Final Discrete Time-pose Propogation equations become :
 $$
 x_{k+1}= 
 x_{k} +
-\frac{r}{2}(\omega_{1,k}+\omega_{2,k})
+\frac{r}{2}(\omega_{l,k}+\omega_{r,k})
 \cos\psi_k\Delta t
 $$
 
 $$
 y_{k+1}= 
 y_{k} +
-\frac{r}{2}(\omega_{1,k}+\omega_{2,k})
+\frac{r}{2}(\omega_{l,k}+\omega_{r,k})
 \sin\psi_k\Delta t
 $$
 
 $$
 \psi_{k+1}= 
 \psi_{k}+
-\frac{r}{2d}(-\omega_{1,k}+\omega_{2,k})
+\frac{r}{2d}(-\omega_{l,k}+\omega_{r,k})
 \Delta t
 $$
 
@@ -874,18 +874,18 @@ $$
 By Assumming the following cases in the [Wheeled Forward Differential Kinematics](#wfdk) Equations, 
 
 $$
-u = \frac{r}{2}(\omega_1+\omega_2)
+u = \frac{r}{2}(\omega_{l}+\omega_{r})
 $$
 
 $$
-\omega = \frac{r}{2d}(-\omega_1+\omega_2)
+\omega = \frac{r}{2d}(-\omega_{l}+\omega_{r})
 $$
 
 
 ### 5.1 Straight Line Motion
 
 $$
- \omega_1 = \omega_2 
+ \omega_{l} = \omega_{r}
 $$
 
 then : 
@@ -899,7 +899,7 @@ Which means there was no change in initial orientation, and so only $x$ and $y$ 
 ### 5.2 Rotational Motion about itself
 
 $$
-\omega_1 = - \omega_2 
+\omega_{l} = - \omega_{r}
 $$
 
 then : 
@@ -913,7 +913,7 @@ Which means that there is no linear velocity, while only the orientation of the 
 ### 5.3 Circular Arc Motion 
 
 $$
-\omega_1 \neq  \omega_2 
+\omega_{l} \neq  \omega_{r}
 $$
 
 then : 
@@ -943,7 +943,7 @@ For producing a constant radius Circular Arc Motion, Linear Velocity $u$ and Ang
 ### 5.4 Elliptical or Arbitrary Curved Motion 
 
 $$
-\omega_1 \neq  \omega_2 
+\omega_{l} \neq  \omega_{r}
 $$
 
 then : 

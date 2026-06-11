@@ -14,8 +14,8 @@ class TruthSimulator:
         self.time = 0.0
         self.dt = self.config["simulation"]["dt"]
 
-    def step(self,omega_1,omega_2) :
-        u,omega = kinematics.forward_kinematics(self.r,self.d,omega_1,omega_2)
+    def step(self,omega_l,omega_r) :
+        u,omega = kinematics.forward_kinematics(self.r,self.d,omega_l,omega_r)
         print("u =",u,"omega =",omega)
 
         dt = self.dt

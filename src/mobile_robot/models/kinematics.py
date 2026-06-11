@@ -10,24 +10,24 @@ Contains:
 
 import math
 
-def forward_kinematics(r, d, omega_1, omega_2):
+def forward_kinematics(r, d, omega_l, omega_r):
     """
     Calculate the linear and angular velocity of a differential drive robot.
 
     Parameters:
     wheel_radius (a) (float): The radius of the wheels (in meters).
     half_wheel_separation (d) (float): The distance between from center to (in meters).
-    left_wheel_angular_velocity (omega_1) (float): The angular velocity of the left wheel (in radians per second).
-    right_wheel_angular_velocity (omega_2) (float): The angular velocity of the right wheel (in radians per second).
+    left_wheel_angular_velocity (omega_l) (float): The angular velocity of the left wheel (in radians per second).
+    right_wheel_angular_velocity (omega_r) (float): The angular velocity of the right wheel (in radians per second).
 
     Returns:
     tuple: A tuple containing the linear velocity (u) (in meters per second) and angular velocity (r) (in radians per second).
     """
     # Calculate linear velocity
-    u = r * (omega_1 + omega_2) / 2.0
+    u = r * (omega_l + omega_r) / 2.0
     
     # Calculate angular velocity
-    omega = r * (- omega_1 + omega_2) / (2.0 * d)
+    omega = r * (- omega_l + omega_r) / (2.0 * d)
     
     return u, omega
 
@@ -45,10 +45,10 @@ def inverse_kinematics(r, d , u, omega):
     tuple: A tuple containing the angular velocity of the left wheel and the right wheel (in radians per second).
     """
     # Calculate angular velocity of left and right wheels
-    omega_1 = (u - d * omega) / r
-    omega_2 = (u + d * omega) / r
+    omega_l = (u - d * omega) / r
+    omega_r = (u + d * omega) / r
 
-    return omega_1, omega_2
+    return omega_l, omega_r
 
 def wrap_angle(angle):
     """
@@ -91,6 +91,7 @@ def wrap_angle(angle):
     Returns:
         float: Equivalent angle wrapped to [-π, π].
     """
+    
     while angle > math.pi:
         angle -= 2.0 * math.pi
     while angle < -math.pi:

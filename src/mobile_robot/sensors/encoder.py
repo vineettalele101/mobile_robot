@@ -7,7 +7,7 @@ class WheelEncoder:
     def __init__(self,config) :
         self.config = config
 
-        self.wheel_radius = self.config["robot"]["wheel_radius"]
+        self.r = self.config["robot"]["wheel_radius"]
 
         self.cpr = self.config["encoders"]["cpr"]
         self.gearbox_ratio = self.config["encoders"]["gearbox_ratio"]
@@ -31,7 +31,7 @@ class WheelEncoder:
         return wheel_angle
     
     def angle_to_distance(self, wheel_angle) :
-        distance = self.wheel_radius * wheel_angle
+        distance = self.r * wheel_angle
 
         return distance
     

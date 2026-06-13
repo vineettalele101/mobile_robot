@@ -68,7 +68,7 @@ The purpose of encoders is not to replace kinematics.
 
 Kinematics tells us **how wheel motion produces robot motion**.
 
-Encoders tell us **how much wheel motion actually occurred**.
+Encoders tell us **how much wheel rotation was measured**.
 
 Both are required together to estimate the robot's pose in the real world.
 
@@ -102,8 +102,217 @@ Estimated Robot Motion
 ### Assumptions
 
 - CPR = 360 
-- Encoder mounted on wheel shaft 
+- Encoder mounted on motor shaft 
 - Counts accumulated over time 
 
+## Encoder Count Interpretation
+
+Wheel encoders measure wheel rotation in the form of counts. Each count corresponds to a small amount of wheel rotation determined by the encoder's Counts Per Revolution (CPR).
+
+Encoder readings can generally be interpreted in two ways: 
+- **Incremental counts**: the number of counts generated during a single sampling interval.
+- **Cumulative counts**: the total number of counts accumulated since the encoder was initialized.
+
+In this project, encoder readings are modeled as cumulative counts. Therefore, the wheel motion during a sampling interval is obtained by computing the difference between two successive encoder readings: 
+
+$$ 
+\Delta N =
+N_k - N_{k-1}
+$$
+
+where :
+- $N_k$ : current Encoder count
+- $N_{k-1}$ : previous Encoder count
+- $\Delta {N}$ : counts generated during the interval
+
+The count difference is then converted into angular displacement, wheel travel, and ultimately used for wheel odometry estimation.
+
+## Gearbox 
+
+In this project Gearbox Ratio is defined as :
+
+$$ 
+G =
+\frac{motor \:revolutions}{wheel \: revolutions}
+$$
+
+As the encoder is on motor shaft :
+
+$$ 
+CPR_{wheel} = CPR_{motor} \times G
+$$
+
+where $G$ is Gearbox ratio, 
+
+## Counts --> Angular Displacement 
+
+For one complete wheel revolution : 
+
+$$
+CPR
+\hspace{1mm}
+=
+2 \pi
+\hspace{1mm}
+radians
+$$
+
+Therefore, 
+
+$$
+1 count =
+\frac{2\pi}{CPR}
+$$
+
+Thus, 
+
+$$ 
+\Delta \theta =
+\Delta {N} 
+\times
+\frac{2\pi}{CPR * G}
+$$
+
+where :
+
+| Symbol | Meaning | Units |
+| --- | --- | --- |
+| $\Delta \theta$ | Wheel angular Displacement | rad |
+| $\Delta N$ | Count Difference | counts |
+| CPR | Counts per revolution | counts / rev |
+| G | Gearbox Ratio | - |
 
 
+## Angular Displacement --> Linear Distance
+
+Once you know the wheel rotation :
+
+For rolling without slip,
+
+$$
+\Delta s = 
+r \Delta \theta
+$$
+
+Substituting $\Delta \theta$ :
+
+$$ 
+\Delta s = 
+\Delta {N} 
+\times
+\frac{2\pi r}{CPR * G}
+$$
+
+where: 
+
+$\Delta s$ is total linear displacement travelled by the wheel (in m).
+
+## Wheel Velocity Estimation 
+
+Defining Angular Velocity $\omega$ :
+
+$$
+\omega =
+\frac{\Delta \theta}{\Delta t}
+$$
+
+Substituting $\Delta \theta$ :
+
+$$
+\omega = 
+\frac{2 \pi}{CPR * G}
+\times
+\frac{\Delta N}{\Delta t}
+$$
+
+Defining Linear Velocity $u$ :
+
+$$
+u = 
+r \omega
+$$
+
+or
+
+$$
+u =
+\frac{\Delta s}{\Delta t}
+$$
+
+where :
+
+| Symbol | Meaning | Units | 
+| --- | --- | --- | 
+| $u$ | Linear Velocity of the wheel | m/s |
+| $\omega$ | Angular Velocity of the wheel | rad/s |
+| $\Delta t$ | Time interval measured | seconds |
+
+
+## Wheel Odometry Model
+The encoder-derived wheel angular velocities are then interpreted using differential-drive kinematics to estimate the robot motion.
+
+### Wheel Angular Velocity Estimation 
+
+From angular velocity :
+
+$$
+\omega_{l} =
+\frac{\Delta \theta_{l}}{\Delta t}
+$$
+
+$$
+\omega_{r} =
+\frac{\Delta \theta_{r}}{\Delta t}
+$$
+
+where :
+- $\omega_{l}$ : Left Wheel angular velocity
+- $\omega_{r}$ : Right Wheel angular velocity
+
+### Robot Velocity Estimation
+
+For Detailed Derivation : ```docs/kinematics/derivations.md```
+
+Using Differential Drive Kinematics : 
+
+$$
+u = 
+\frac{r}{2}
+(\omega_{r} + \omega_{l})
+$$
+
+$$
+\omega =
+\frac{r}{2d}
+(-\omega_{l} + \omega_{r})
+$$
+
+where :
+- $r$ : Radius of Wheel
+- $u$ : Robot Linear Velocity
+- $\omega$ : Robot Angular Velocity
+- $ 2d $ : Wheel separation (distance between two wheels)
+
+### Pose Propagation
+
+The robot velocities estimated from encoder measurements are treated as constant over the sampling interval Δt.
+
+Updating pose using Discrete time-pose propagation equations :
+
+$$
+x_{k+1}= 
+x_{k}+
+u_k\cos\psi_k\Delta t
+$$
+
+$$
+y_{k+1}= 
+y_{k}+
+u_k\sin\psi_k\Delta t
+$$
+
+$$
+\psi_{k+1}= 
+\psi_{k}+
+\omega_{k}\Delta t
+$$

@@ -220,7 +220,7 @@ Substituting $\Delta \theta$ :
 
 $$
 \omega = 
-\frac{2 \pi}{CPR * G}
+\frac{2 \pi}{CPR \times G}
 \times
 \frac{\Delta N}{\Delta t}
 $$
@@ -316,3 +316,637 @@ $$
 \psi_{k}+
 \omega_{k}\Delta t
 $$
+
+## Quantization Discussion
+
+Wheel encoders measure motion using discrete counts rather than continuous angular displacement. Because the encoder has a finite number of counts per revolution (CPR), small wheel motions may not immediately produce a change in the measured count value.
+
+The smallest measurable angular increment is :
+
+$$ 
+\Delta \theta_{min} =
+\frac{2 \pi}{CPR}
+$$
+
+and the corresponding wheel travel resolution is :
+
+$$
+\Delta s_{min} =
+r \Delta \theta_{min}
+$$
+
+where :
+- CPR : Encoder Counts Per Revolution
+- $r$ : Wheel Radius
+
+### Effect on Velocity Estimation
+
+Wheel angular velocity is estimated from the change in encoder counts over a sampling interval:
+
+$$ 
+\omega =
+\frac{\Delta \theta}{\Delta t}
+$$
+
+At low wheel speeds :
+- the wheel rotates only a small amount during each sampling period
+- count changes occur infrequently
+- measured velocity alternates between zero and sudden jumps
+
+This produces a staircase-like velocity estimate.
+
+Higher CPR values reduce the quantization step size and improve low-speed resolution.
+
+Increasing the sampling interval can also reduce quantization effects becuase more counts accumulate before velocity is computed. However, this comes at the cost of temporal responsiveness.
+
+## Noise Model
+
+Noise is a **random error**.
+
+The encoder model includes additive white Gaussian noise applied to the measured encoder counts (or equivalently to the derived wheel displacement).
+
+A noise model is a mathematical description of how sensor measurements differ from reality.
+
+If the true value is :
+
+$$ 
+z_{true}
+$$
+
+then sensor reports :
+
+$$ 
+z_{measured} = z_{true} + errors
+$$
+
+These errors may come from :
+- random fluctuations,
+- manufaturing imperfections,
+- electronic interference,
+- temperature effects,
+- calibration errors.
+
+Type of noise we are going to use is **Additive White Gaussian Noise**
+
+Model :
+
+$$
+n
+\sim
+N (0,\sigma^2)
+$$
+
+meaning :
+- mean = 0 
+- variance = $\sigma^2$
+- standard deviation = $\sigma$
+
+Why white ??
+
+Becuase it contains all frequencies equally. 
+
+Why gaussian ??
+
+Because many small disturbances combine to approximately form a normal distribution. The famous bell curve.
+
+### Properties
+
+Mean :
+
+$$ 
+E[n] = 0
+$$
+
+Variance :
+
+$$
+Var(n) = 
+\sigma^2
+$$
+
+### Encoder Noise Model
+
+True angular velocity :
+
+$$
+\omega_{true}
+$$
+
+Measured angular velocity :
+
+$$
+\omega =
+\omega_{true} +
+n_{\omega}
+$$
+
+where :
+
+$$
+n_{\omega}
+\sim
+N (0,{\sigma_\omega}^2)
+$$
+
+The noise is assumed to be :
+- zero mean,
+- independent between wheels
+- independent between sampling intervals
+
+Although simplified, this model is sufficient for studying the effect of measurement uncertainty on wheel odometry.
+
+## Constant Bias Model
+
+This is **systematic error**.
+
+Imagine that every time the encoder reports wheel motion, it consistently adds a little extra amount.
+
+The wheel may rotate by :
+
+$$
+\Delta \theta_{true}
+$$
+
+but the encoder reports :
+
+$$
+\Delta \theta_{measured} =
+\Delta \theta_{true} +
+b
+$$
+
+where :
+b = costant bias (rad/sample)
+
+### Encoder Velocity Model
+
+Since, 
+
+$$
+\omega =
+\frac{\Delta \theta}{\Delta t}
+$$
+
+the measured wheel speed becomes, 
+
+$$
+\omega_{measured} = 
+\omega_{true} +
+\frac{b}{\Delta t}
+$$
+
+### Effect on Odometry
+
+Suppose both wheels have **equal bias** :
+
+$$
+b_l =
+b_r
+$$
+
+Then, 
+
+Left Wheel : 
+
+$$
+\Delta s_l = 
+r (\Delta \theta_l + b)
+$$
+
+Right Wheel :
+
+$$
+\Delta s_r = 
+r (\Delta \theta_r + b)
+$$
+
+Therefore robot linear displacement becomes :
+
+$$
+\Delta s =
+\frac{\Delta s_r + \Delta s_l}{2}
+$$
+
+Substituting we get,
+
+$$
+\Delta s_{measured} =
+\Delta s_{true} +
+rb
+$$
+
+The robot appears to travel more that what we had expected.
+
+If robot has **unequal biases** then, 
+
+$$
+b_l
+\neq
+b_r
+$$
+
+then 
+
+$$
+\Delta \theta =
+\frac{\Delta s_{r} -  \Delta s_{l}}{2d}
+$$
+
+where : 
+
+$2d$ = Wheel Separation
+
+The Robot develops a **false rotation**.
+
+Even during perfectly straight motion, the estimated path curves.
+
+### Why moving average cannot remove bias
+
+Suppose measurements are 
+
+$$ 
+z_{measured} =
+z_{true} +
+n +
+b
+$$
+
+where :
+
+$ z_{true} $ = true value,
+
+$ n $ = zero-mean noise,
+
+$ b $ = constant bias.
+
+A moving average gives, 
+
+$$
+\bar{z_{measured}} = 
+z_{true} +
+b +
+\bar{n}
+$$
+
+Since :
+
+$$
+\bar{n} 
+\rightarrow
+0
+$$
+
+the result becomes :
+
+$$
+\bar{z_{measured}} =
+z_{true} +
+b
+$$
+
+Bias survives filtering. It cannot be removed. 
+
+### Practical Interpretation - Why bias generally does not occur ?
+
+For encoders, constant bias is physically realistic than scale mismatch.
+
+Possible causes :
+- software offset,
+- incorrect count initialization,
+- persistent rounding mistake,
+- improperly compensated gearbox effect.
+
+## Scale Mismatch Model
+
+This is usually more realistic encoder imperfection.
+
+The encoder correctly senses changes, but the conversion factor is wrong. 
+
+The  wheel rotates by, 
+
+$$
+\Delta \theta
+$$
+
+but the estimator interprets it as, 
+
+$$
+\Delta \theta_{measured} =
+(1 + \alpha) \Delta \theta_{true}
+$$
+
+where $\alpha$ is scale error.
+
+### Encoder Velocity Model
+
+Since,
+
+$$
+\omega =
+\frac{\Delta \theta}{\Delta t}
+$$
+
+the measured wheel speed becomes :
+
+$$
+\omega_{measured} =
+\omega_{true}
+\times
+\frac{(1+ \alpha)}{\Delta t}
+$$
+
+### Effect on Odometry
+
+$$
+\Delta s =
+r \Delta \theta
+$$
+
+Suppose both wheels have **equal scale mismatch** then,
+
+
+$$
+\alpha_{l} =
+\alpha_{r}
+$$
+
+Then,
+
+Left Wheel :
+
+$$
+\Delta s_{l,measured} =
+(1+ \alpha_{l})
+\Delta s_{l,true}
+$$
+
+Right Wheel :
+
+$$
+\Delta s_{r,measured} =
+(1+ \alpha_{r})
+\Delta s_{r,true}
+$$
+
+Here, the robot is moving in a correct path but the scale is wrong so the output that we receive on our end is slightly incorrect than than the real distance travelled.
+
+If the Robot wheels have **unequal scale mismatch** then,
+
+$$
+\alpha_{l}
+\neq
+\alpha_{r}
+$$
+
+Then,
+
+Left Wheel :
+
+$$
+\Delta s_{l,measured} =
+(1+ \alpha_{l})
+\Delta s_{l,true}
+$$
+
+Right Wheel :
+
+$$
+\Delta s_{r,measured} =
+(1+ \alpha_{r})
+\Delta s_{r,true}
+$$
+
+Angular Change becomes,
+
+$$
+\Delta \psi =
+\frac{\Delta s_{r} - \Delta s_{l}}{2d}
+$$
+
+where :
+
+- $2d$ = Wheel separation
+
+Straight line motion where even if $\Delta s_{r} = \Delta s_{l}$, the robot gradually drifts away.
+
+### Practical Interpretation
+
+Scale mismatch can arise from :
+- Incorrect CPR assumption
+- Incorrect Wheel radius
+- Gear Ratio mismatch
+- Wheel wear (wheelbase mismatch)
+
+## General Encoder Imperfection Model 
+
+$$
+\Delta \theta_{measured} = 
+(1 + \alpha) \Delta \theta_{true} +
+b + 
+n
+$$
+
+where :
+
+- $\alpha$ = scale mismatch,
+- $b$ = constant bias,
+- $n$ = gaussian white noise.
+
+## Moving Average Filtering Study
+
+To investigate how a moving-average filter affects encoder-derived velocity measurements and the resulting wheel odometry estimate.
+
+### Moving Average Filter
+
+For a windows size N, the filtered velocity is :
+
+$$
+\omega_{f}[k] =
+\frac{1}{N}
+\sum_{i=0}^{N-1}
+\omega[k - i] 
+$$
+
+where :
+- $\omega[k]$ = raw encoder-derived angular velocity
+- $\omega_{f}[k]$ = filtered angular velocity
+- N = filter window size
+
+The filter averages most recent N samples.
+
+## Expected Failure Modes
+
+Wheel odometry relies entirely on wheel motion measurements and the assumption that the robot model is correct. Any violation of these assumptions produces estimation error that accumulates over time.
+
+---
+
+### 1. Encoder Quantization Error
+
+#### Cause
+
+Finite CPR (Counts Per Revolution) limits encoder measurement resolution.
+
+#### Effect
+
+At low wheel speeds, encoder counts change infrequently, producing discrete jumps in measured velocity instead of a smooth signal.
+
+#### Failure Signature
+
+* Staircase-like velocity estimates.
+* Poor low-speed velocity estimation.
+* Increased odometry error during slow motion.
+* Error severity increases as CPR decreases.
+
+---
+
+### 2. Measurement Noise
+
+#### Cause
+
+Random Gaussian noise added to encoder measurements.
+
+#### Effect
+
+Wheel velocity estimates fluctuate around the true value.
+
+#### Failure Signature
+
+* Noisy velocity plots.
+* Small fluctuations in estimated pose.
+* Position error grows gradually over time.
+* Error growth is generally slower than systematic calibration errors.
+
+---
+
+### 3. Constant Bias
+
+#### Cause
+
+A persistent offset in measured wheel velocity or displacement.
+
+#### Effect
+
+The robot consistently overestimates or underestimates wheel motion.
+
+#### Failure Signature
+
+* Position error increases steadily over time.
+* Error accumulates even during straight-line motion.
+* The error remains after filtering.
+* Drift direction remains consistent.
+
+---
+
+### 4. Wheel Radius Mismatch
+
+#### Cause
+
+The estimator assumes an incorrect wheel radius.
+
+#### Effect
+
+Measured wheel rotation is converted into the wrong travel distance.
+
+#### Failure Signature
+
+* Distance travelled is consistently overestimated or underestimated.
+* Position error grows with distance travelled.
+* Error accumulates even when no noise is present.
+* Trajectory shape may remain similar while scale becomes incorrect.
+
+---
+
+### 5. Wheelbase Mismatch
+
+#### Cause
+
+The estimator assumes an incorrect wheel separation.
+
+#### Effect
+
+Robot angular velocity is reconstructed incorrectly.
+
+#### Failure Signature
+
+* Heading estimation becomes inaccurate.
+* Turning trajectories become distorted.
+* Curved paths show significant error growth.
+* Straight-line motion may appear mostly unaffected.
+
+---
+
+### 6. Unequal Wheel Parameters
+
+#### Cause
+
+Left and right wheels have different effective radii or calibration errors.
+
+#### Effect
+
+The robot generates unintended rotation even when commanded to move straight.
+
+#### Failure Signature
+
+* Straight-line commands produce curved trajectories.
+* Continuous heading drift.
+* Persistent lateral position error.
+* Error increases with travelled distance.
+
+---
+
+### 7. Filter-Induced Lag
+
+#### Cause
+
+Large moving-average filter window sizes.
+
+#### Effect
+
+Velocity estimates respond slowly to actual motion changes.
+
+#### Failure Signature
+
+* Delayed response during acceleration.
+* Delayed response during braking.
+* Reduced accuracy during stop-and-go motion.
+* Smoother signals but worse transient behavior.
+
+---
+
+### 8. Accumulation of Integration Error
+
+#### Cause
+
+Wheel odometry estimates pose by continuously integrating measured wheel motion.
+
+#### Effect
+
+Small measurement errors accumulate and propagate into future state estimates.
+
+#### Failure Signature
+
+* Position error grows with travelled distance.
+* Heading error produces increasing lateral deviation.
+* Errors are not self-correcting.
+* Long trajectories exhibit larger drift than short trajectories.
+
+---
+
+## Summary
+
+Wheel odometry performs well when:
+
+* Encoder resolution is sufficiently high.
+* Measurement noise is low.
+* Robot parameters are accurately calibrated.
+* Motion is smooth and continuous.
+
+Wheel odometry performs poorly when:
+
+* CPR is low.
+* Parameter mismatch exists.
+* Bias is present.
+* Long trajectories are executed without external correction.
+
+The most important limitation of wheel odometry is cumulative drift. Since pose is obtained through integration of wheel measurements, even small errors eventually accumulate into significant position and heading estimation errors.
+

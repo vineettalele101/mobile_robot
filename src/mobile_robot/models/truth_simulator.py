@@ -13,24 +13,46 @@ class TruthSimulator:
         self.psi = self.config["simulation"]["initial_pose"]["psi"]
         self.time = 0.0
         self.dt = self.config["simulation"]["dt"]
+        self.left_angle = 0.0
+        self.right_angle = 0.0
 
     def step(self,omega_l,omega_r) :
         u,omega = kinematics.forward_kinematics(self.r,self.d,omega_l,omega_r)
-        print("u =",u,"omega =",omega)
 
         dt = self.dt
-        self.time += dt
+        
+        if dt <= 0:
+            raise ValueError("dt must be positive")
+        
+        self.left_angle += omega_l * dt
+        self.right_angle += omega_r * dt
 
         updated_pose = kinematics.propagate_pose(self.x,self.y,self.psi,u,omega,dt)
-        print("Updated pose =",updated_pose)
+        
         self.x,self.y,self.psi = updated_pose
-        return updated_pose
 
+        if self.config["simulation"]["verbose"]:
+            print("u =", u, "omega =", omega)
+            print("Updated pose =", updated_pose)
+
+        self.time += dt
+        return updated_pose
     
+    def reset(self):
+        self.x = self.config["simulation"]["initial_pose"]["x"]
+        self.y = self.config["simulation"]["initial_pose"]["y"]
+        self.psi = self.config["simulation"]["initial_pose"]["psi"]
+
+        self.left_angle = 0.0
+        self.right_angle = 0.0
+
+        self.time = 0.0
+
+
+'''  
 sim = TruthSimulator(config)
 
 
-'''
 Just to quickly verify if our truth_simulator is working or not.
 # Verifying Straight Line Motion 
 for i in range(5):

@@ -73,6 +73,13 @@ class WheelEncoder:
 
         return counts
     
+    def get_encoder_measurement(self, wheel_angle) :
+        ideal_counts = self.angle_to_counts(wheel_angle)
+
+        # quantization 
+        counts = self.quantize_counts(ideal_counts)
+
+        return counts
 
 
 

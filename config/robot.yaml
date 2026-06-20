@@ -33,6 +33,7 @@ estimator_model:
 simulation:
   dt: 0.01        # time step for the simulation in seconds
   duration: 10.0  # total duration of the simulation in seconds
+  verbose: false
 
   initial_pose :
     x : 0.0       # in meters
@@ -44,7 +45,7 @@ simulation:
 # ==========================================
 
 encoders:
-  cpr: 360                     # Counts / revolution
+  cpr: 360                    # Counts / revolution
 
   gearbox_ratio: 1.0           # motor revolutions / wheel revolution
   mounted_on_motor: false

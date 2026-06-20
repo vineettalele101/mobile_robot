@@ -216,3 +216,86 @@ u = 0
 $$
 
 Which means that there is no linear velocity, while only the orientation of the mobile robot is changing, concluding $x_W$ and $y_W$ are not changing for the mobile robot frame, while only $\psi_W$ is changing.
+
+---
+# Phase 2 : Wheel Encoder Localization
+
+## Purpose
+
+The purpose of these experiments is to see how well can a Wheel Encoder estimate the correct pose and trajectory as compared to the truth state pose. There will be a lot of factors like quantization, gaussian noise, bias, scale mismatch, wheel assymetry through parameter mismatch and even a filtering study will be done.
+
+---
+
+## Experiment Methodology 
+
+Configuration :
+```text
+
+
+```
+
+Notation :
+```text
+
+
+```
+
+Assumptions :
+```text
+
+
+```
+
+---
+
+## Experiment D Low-speed encoder quantization study
+
+### Objective 
+
+To investigate how finite encoder resolution affects wheel velocity estimation at low wheel speeds and to study how the choice of sampling interval influences this behavior.
+
+This experiment aims to expose the limitations introduced by encoder quantization, even when no measurement noise or bias is present.
+
+### Configuration
+
+### Expected Outcome (Before Running)
+
+1. Wheel velocity estimates will become staircase-like at low speeds.
+2. Lower wheel speeds will produce larger relative errors.
+3. Short sampling intervals will worsen the problem.
+4. Increasing the sampling interval will smooth velocity estimates, but responsiveness will decrease.
+5. The robot's true motion remains smooth, while encoder-derived velocity appears discontinuous.
+
+
+### Actual Outcome (After Running)
+
+
+
+### Interpretation
+
+
+## Experiment E: Encoder Noise and Filtering Study
+To be completed.
+
+## Experiment F: Wheel Radius Mismatch Study
+To be completed.
+
+## Experiment G: Wheelbase Mismatch Study
+To be completed.
+
+---
+
+# Phase 3: IMU Localization
+
+## Experiment H: Gyro Bias Study
+To be completed.
+
+## Experiment I: Accelerometer Bias Study
+To be completed.
+
+---
+
+# Phase 4: Integrated Evaluation
+
+### Experiment J: Manual Teleoperation Study
+To be completed.

@@ -1,7 +1,7 @@
 [project]
 name = "mobile-robot"
 version = "0.1.0"
-description = "Add your description here"
+description = "Localization lab for a two-wheel differential-drive mobile robot: kinematics, encoder and odometry models, and error studies"
 readme = "README.md"
 authors = [
     { name = "Vineet Talele", email = "talelevineet0@gmail.com" }

@@ -18,13 +18,14 @@ The objective of this project is to build a localization laboratory for a differ
 - Inverse kinematics
 - Discrete-time pose propagation
 - Truth-state simulation
+- Wheel encoder model (counts, quantization, noise, bias, scale factors)
+- Wheel odometry estimation
 - Configuration-driven execution 
 - Logging
 - Plot generation
+- Encoder quantization study (Experiment D)
 
 ### Planned:
-- Wheel encoder model
-- Wheel odometry estimation
 - IMU model
 - IMU dead reckoning
 - Sensor noise and bias studies
@@ -179,18 +180,25 @@ Current experiments:
 | A | Straight-line motion |
 | B | Constant-radius turn |
 | C | In-place rotation |
+| D | Low-speed encoder quantization study (varies CPR and wheel speed) |
 
 To run the Experiment A :
 ```bash
-uv run experiments/exp_A_Straight_Line_Motion.py
+uv run experiments/Exp_A_Straight_Line_Motion/exp_A_Straight_Line_Motion.py
 ```
 To run the Experiment B :
 ```bash
-uv run experiments/exp_B_constant_radius_arc.py
+uv run experiments/Exp_B_constant_radius_arc/exp_B_constant_radius_arc.py
 ```
 To run the Experiment C :
 ```bash
-uv run experiments/exp_C_in_place_rotation.py
+uv run experiments/Exp_C_in_place_rotation/exp_C_in_place_rotation.py
+```
+To run the Experiment D (the three scripts in its folder):
+```bash
+uv run experiments/Exp_D_quantization_study/Exp_D_base.py
+uv run experiments/Exp_D_quantization_study/Exp_D_var_velocities.py
+uv run experiments/Exp_D_quantization_study/exp_D_var_cpr.py
 ```
 
 Running an experiment will:
@@ -298,9 +306,6 @@ Current plots include :
 
 Planned localization components:
 
-- Wheel encoder simulation
-- Encoder quantization effects
-- Wheel odometry estimation
 - Moving-average filtering
 - IMU sensor model
 - Gyroscope integration

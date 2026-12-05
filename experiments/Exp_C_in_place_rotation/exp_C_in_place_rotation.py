@@ -13,31 +13,31 @@ plotter = Plotter(logger)
 for _ in range(1000):
     sim.step(10.0, -10.0)
     logger.log(
-        sim.time,
-        sim.x,
-        sim.y,
-        sim.psi
+        time=sim.time,
+        x=sim.x,
+        y=sim.y,
+        psi=sim.psi
     )
 
 # SAVE LOGS
 import os
 
-path = os.path.join("logs", "C_log.csv")
+path = os.path.join("logs", "Exp_C_in_place_rotation", "C_log.csv")
 logger.save_csv(path)
 
 # SAVE PLOTS
 
 plotter.plot_trajectory(
-    save_path="plots/C_trajectory.png",
+    save_path="plots/Exp_C_in_place_rotation/C_trajectory.png",
     title="Experiment C Trajectory"
 )
 
 plotter.plot_time_series(
-    save_path = "plots/C_time_series.png",
+    save_path = "plots/Exp_C_in_place_rotation/C_time_series.png",
     title ="Experiment C State vs Time"
 )
 
 plotter.plot_heading(
-    save_path = "plots/C_heading.png",
+    save_path = "plots/Exp_C_in_place_rotation/C_heading.png",
     title = "Experiment C Heading Visualization"
 )

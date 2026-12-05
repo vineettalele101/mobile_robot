@@ -1,2 +1,2 @@
 def main() -> None:
-    print("Hello from mobile-robot!")
+    print("Mobile robot localization lab. Run an experiment script from experiments/ to get started.")
